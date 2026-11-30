@@ -66,6 +66,16 @@ ul{
   flex-wrap:wrap;
   margin:12px 0;
 }
+.language-row{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+.language-row button{
+  min-width:140px;
+}
 
 .mission-desc{
   color:#555;
@@ -123,6 +133,58 @@ ul{
   cursor:not-allowed;
 }
 
+.progress-card{
+  margin:20px 0;
+  padding:24px;
+  border-radius:20px;
+  background:#f8fbf6;
+  border:1px solid #b7c7ac;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.08);
+}
+
+.progress-card .row{
+  justify-content:center;
+}
+
+.progress-card hr{
+  margin:6px 0 8px;
+}
+
+.best-divider{
+  margin:10px 0 12px;
+  border:none;
+  border-top:1px solid rgba(53,89,47,.15);
+}
+
+.best-row{
+  margin:4px 0;
+}
+
+.best-title{
+  margin-top:16px;
+  margin-bottom:4px;
+  font-weight:600;
+  color:#35592f;
+}
+
+.best-score{
+  font-size:18px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+
+.user-card{
+  margin:20px 0;
+  padding:24px;
+  border-radius:20px;
+  background:#f8fbf6;
+  border:1px solid #b7c7ac;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.08);
+  text-align:center;
+}
+
 .app-header{
   text-align:center;
   margin-bottom:24px;
@@ -150,6 +212,10 @@ ul{
   font-size:12px;
   text-shadow:
     0 1px 4px rgba(0,0,0,.4);
+}
+
+.focus{
+  text-decoration:underline;
 }
 
 .mission-card{
@@ -447,6 +513,10 @@ ul{
   color:#555;
 }
 
+.result-row{
+  margin:6px 0;
+}
+
 .section-title{
   font-weight:500;
 }
@@ -485,50 +555,25 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div class="app-title-main">
+      <div id="setSelectTitle" class="app-title-main">
         音モグラたたきゲーム
       </div>
-      <div class="app-title-sub">
+      <div id="setSelectSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
+
+      <div class="language-row">
+        <button id="langJa">日本語</button>
+        <button id="langEn">English</button>
+        <button id="openMyPage">マイページ</button>
+      </div>
+
     </div>
     <hr>
-    <p id="username-label">ユーザー名（任意）</p>
-    <p style="margin:8px 0 16px"><input id="name" type="text" maxlength="40" placeholder="nickname"></p>
-    <h1>聞き分ける音を選ぶ</h1>
-    <p>まずはLとRの聞き分けから始めるのがおすすめ！</p>
+    <h1 id="setSelectHeader">聞き分ける音を選ぶ</h1>
+    <p id="setSelectRecommendation">まずはLとRの聞き分けから始めるのがおすすめ！</p>
 
-    <div class="mission-card">
-      <h2>LとR</h2>
-      <div class="difficulty">★★★★☆</div>
-      <p>light / right</p>
-      <p class="mission-desc">最初の２、３日は「無理ゲー」かも。しかし、光は差してきます！</p>
-      <button id="setLR" type="button">選択する</button>
-    </div>
-
-    <div class="mission-card">
-      <h2>FlとFr</h2>
-      <div class="difficulty">★★★★★</div>
-      <p>flute / fruit</p>
-      <p class="mission-desc">いきなり挑戦するのはやめたほうがいいかも。LとRをプレイした後に挑戦するのがおすすめ。</p>
-      <button id="setFlFr" type="button">選択する</button>
-    </div>
-
-    <div class="mission-card coming-soon">
-      <h2>BとV</h2>
-      <div class="difficulty">★★★☆☆</div>
-      <p>berry / very</p>
-      <p class="mission-desc">準備中</p>
-      <button type="button" disabled>Coming Soon</button>
-    </div>
-
-    <div class="mission-card coming-soon">
-      <h2>おじさん／おじいさん</h2>
-      <div class="difficulty">★★★★☆</div>
-      <p>日本語学習者向け。日本語学習者の多くにとって超難関！日本語話者にとってのLとRの聞き分け以上の難しさかも。</p>
-      <p class="mission-desc">準備中</p>
-      <button type="button" disabled>Coming Soon</button>
-    </div>
+    <div id="missionList"></div>
 
   </div>
 </div>
@@ -543,15 +588,15 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div class="app-title-main">
+      <div id="modeSelectTitle" class="app-title-main">
         音モグラたたきゲーム
       </div>
-      <div class="app-title-sub">
+      <div id="modeSelectSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
     </div>
     <hr>
-    <h1>モードを選ぶ</h1>
+    <h1 id="modeSelectHeader">モードを選ぶ</h1>
     <p id="currentSetLabel" class="mode-target"></p>
 
 <div class="mode-card">
@@ -579,10 +624,6 @@ ul{
 
     <div class="row">
     <button id="backToSet" type="button">音の選択へ戻る</button>
-    <button id="showLogs" type="button">プレイ履歴</button>
-    <button id="dlAll" type="button">全ゲームログをダウンロード（CSV）</button>
-    <button id="clearLogs" type="button">ログを全削除</button>
-    <p id="logCount"></p>
     </div>
   </div>
 </div>
@@ -596,9 +637,9 @@ ul{
     <img class="bg-far" src="image/background_1.png">
     <!-- HUD -->
     <div class="hud">
-      <div>ライフ<br><span id="life">10</span></div>
-      <div>連続正解<br><span id="combo">0</span></div>
-      <div>正答率<br><span id="accuracy">0%</span></div>
+      <div><span id="lifeLabel">ライフ</span><br><span id="life">10</span></div>
+      <div><span id="comboLabel">連続正解</span><br><span id="combo">0</span></div>
+      <div><span id="accuracyLabel">正答率</span><br><span id="accuracy">0%</span></div>
     </div>
     <!-- モグラスロット -->
     <div class="hole slot0" data-i="0">
@@ -672,45 +713,21 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div class="app-title-main">
+      <div id="myPageTitle" class="app-title-main">
         音モグラたたきゲーム
       </div>
-      <div class="app-title-sub">
+      <div id="myPageSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
     </div>
     <hr>
-    <h1>マイページ</h1>
-    <div class="stats">
-      <p>
-        マイページは現在準備中です。
-      </p>
-      <p>
-        今後ここに学習履歴や
-        ベスト記録を表示します。
-      </p>
-    </div>
-    <div class="row">
-      <button id="again" type="button">もう一度プレイ</button>
-    </div>
-    <div class="row">
-      <button id="changeSet" type="button">音を変更</button>
-    </div>
+    <h1 id="myPageHeader">マイページ</h1>
+
+    <div id="myPageContent"></div>
+
   </div>
 </div>
 
-<!-- =========================
-   プレイ履歴ページ
-   ========================= -->
-<div id="history" class="screen" hidden>
-  <h1>プレイ履歴</h1>
-  <div id="historyList"></div>
-  <div class="row">
-    <button id="historyBack" type="button">
-      戻る
-    </button>
-  </div>
-</div>
 
 <!-- =========================
    ここからjavascript
@@ -719,7 +736,6 @@ ul{
 (function () {
   const APP_VERSION = "1.00";			// 将来的にversionがアップしたときのお知らせに使う.
   const SOUNDSET_FOLDER = "soundsets";		// 音声フォルダの名前。なかのファイルをアップデートしたときにcacheされたものが使われないように、名前を"soundsets_v1_00"などに変更する.
-  const STUDENT_MODE = true;			// 生徒用モード。履歴の確認、CSVダウンロードなどのボタンを隠すためのもの.
   const START_DELAY_MS = 700;			// ゲーム画面に遷移後、ゲームが始まるまでの時間.
   const END_DELAY_MS = 500;			// ゲームが終了後、マイページ画面に遷移するまでの時間.
   const POST_AUDIO_LINGER_RATIO = 3.0;	// 音声再生後にモグラが画面に残る時間.
@@ -737,166 +753,1053 @@ ul{
   const STORAGE_KEY = "lrMoleGames_v1";
   const KEYS = ["f", "g", "h", "j"];
 
-const MISSIONS = {
-  LR: {
-    label: "LとR",
-    title: "LとRを聞き分けよう！",
-    targets:{
-      A:"L",
-      B:"R"
+const USER_DATA_KEY = "earTrainerUserData";
+
+const TEXT = {
+  ja : {
+
+    messages : {
+      challengeLoadFailed : "Challenge音声の読み込みに失敗しました",
+      audioLoadFailed : "音声データの読み込みが完了しませんでした。\n通信状況を確認してもう一度お試しください。",
+      missingAudio : "必要な音声ファイルを読み込めませんでした。"
     },
 
+    common : {},
+
+    setSelect : {
+      appTitle : "音モグラたたきゲーム",
+      appSubTitle : "音を聞き分けモグラをたたく！",
+      header : "聞き分ける音を選ぶ",
+      myPage : "マイページ",
+      recommendation : "まずはLとRの聞き分けから始めるのがおすすめ！",
+      select : "選択する",
+      preparing : "準備中",
+      comingSoon : "Coming Soon",
+    },
+
+    modeSelect : {
+      appTitle : "音モグラたたきゲーム",
+      appSubTitle : "音を聞き分けモグラをたたく！",
+      header : "モードを選ぶ",
+      play : "プレイする",
+      backToSet : "音の選択へ戻る"
+    },
+
+    game : {
+      life : "ライフ",
+      combo : "連続正解",
+      accuracy : "正答率",
+      missionStart : "MISSION START",
+      stageClear : "STAGE CLEAR",
+      gameOver : "GAME OVER",
+      missionComplete : "MISSION COMPLETE",
+      finalTest : "FINAL TEST",
+      start : "Start",
+      continue : "Continue",
+      tap : "タップする",
+      ignore : "見送る",
+      hint : "ヒント",
+      silentMole : "何も言わないモグラ",
+      dontBeDistracted : "モグラの鳴き声に気を取られないように！",
+      lifeLost : "ライフがなくなりました",
+      retry : "もう一度プレイ",
+      myPage : "マイページ",
+      backToSoundSelect : "音選択へ戻る",
+      overallRating : "総合評価",
+      correctRate : "正答率",
+
+      ratingMessages : {
+        excellent : "素晴らしい！ネイティブ級の聞き取りです。",
+        good : "かなり聞き取れるようになっています。",
+        growing : "耳が少しずつ育ってきています。",
+        beginner : "大丈夫です。聞こえ始める瞬間は必ずやってきます。"
+      }
+    },
+
+    myPage : {
+      appTitle : "音モグラたたきゲーム",
+      appSubTitle : "音を聞き分けモグラをたたく！",
+      header : "マイページ",
+      learningRecord : "学習記録",
+      highestClear : "最高クリア",
+      playCount : "プレイ回数",
+      lastPlayed : "最終プレイ",
+      best : "Best",
+      overallAccuracy : "総合正答率",
+      achieved : "回目で達成",
+      playAgain : "もう一度プレイ",
+      selectSound : "音を選択する",
+      stage1 : "Stage1",
+      stage2 : "Stage2",
+      stage3 : "Stage3",
+      finalTest : "FINAL TEST",
+      gameOver : "GAME OVER",
+      progress : {
+        none : "未クリア",
+        stage1 : "Stage 1",
+        stage2 : "Stage 2",
+        stage3 : "Stage 3",
+        clear : "CLEAR"
+      }
+    },
+
+    LR : {
+      label : "LとR",
+      cardTitle : "LとR",
+      //cardTitle : '<span class="focus">L</span>と<span class="focus">R</span>',
+      example : "light / right",
+      description : "最初の２、３日は「無理ゲー」かも。しかし、光は差してきます！",
+      difficulty : "★★★★☆",
+      comingSoon : false,
+      title : "LとRを聞き分けよう！",
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中で音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「light」と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「right」と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「light」をタップし、「right」を見送ります。",
+            description : "まずは1人の話者でLとRの違いを学ぶ。",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+            message : "話者が2人になります。",
+            description : "複数の話者の発音で練習する。",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+            message : "話者が10人になります。",
+            description : "話者の違いに左右されず聞き分けられるか確認する。",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+          message : "話者がすべて変わります。",
+          description : "学習していない話者で聞き分けられるか確認する。",
+          display : {
+            stimA : "light",
+            stimB : "right",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "英文モード",
+        title : "英文の聞き分け",
+        summary : "英文の中で音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「I led it.」と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「I read it.（過去形）」と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「I led it.」をタップし、「I read it.（過去形）」を見送ります。",
+            description : "英文の中でLとRの違いを聞き分ける。",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.（過去形）",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+            message : "話者が2人になります。",
+            description : "異なる話者の英文で練習する。",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.",
+              silent : "無音"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "話者が10人になります。",
+            description : "話者に依存しない聞き分けを目指す。",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.",
+              silent : "無音"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "話者が数人入れ替わり、英文が（タップ）I collected it.と、（見送り）I corrected it.になります。",
+          description : "未知話者・未知英文への転移を確認する。",
+          display : {
+            stimA : "I collected it.",
+            stimB : "I corrected it.",
+            silent : "無音"
+          }
+        }
+      }
+    },
+
+    FlFr : {
+      label :"FlとFr",
+      cardTitle : "FlとFr",
+      example : "flute / fruit",
+      description : "いきなり挑戦するのはやめたほうがいいかも。LとRをプレイした後に挑戦するのがおすすめ。",
+      difficulty : "★★★★★",
+      comingSoon : false,
+      title : "FlとFrを聞き分けよう！",
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中で音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「flute」と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「fruit」と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「flute」をタップし、「fruit」を見送ります。",
+            description : "まずは1人の話者でFlとFrの違いを学ぶ。",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "無音"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "話者が2人になります。",
+            description : "複数の話者の発音で練習する。",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "無音"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "話者が10人になります。",
+            description : "話者の違いに左右されず聞き分けられるか確認する。",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "無音"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "話者がすべて変わります。",
+          description : "学習していない話者で聞き分けられるか確認する。",
+          display : {
+            stimA : "flute",
+            stimB : "fruit",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "英文モード",
+        title : "英文の聞き分け",
+        summary : "英文の中で音を聞き分ける",
+
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「I checked the flame.」と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「I checked the frame.」と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「I checked the flame.」をタップし、「I checked the frame.」を見送ります。",
+            description : "英文の中でFlとFrの違いを聞き分ける。",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "無音"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "話者が2人になります。",
+            description : "異なる話者の英文で練習する。",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "無音"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "話者が10人になります。",
+            description : "話者に依存しない聞き分けを目指す。",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "無音"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "話者が数人入れ替わり、英文が（タップ）Don't fly it.と、（見送り）Don't fry it.になります。",
+          description : "未知話者・未知英文への転移を確認する。",
+          display : {
+            stimA : "Don't fly it.",
+            stimB : "Don't fry it.",
+            silent : "無音"
+          }
+        }
+      }
+    },
+
+    SoSaw : {
+      label :"soとsaw",
+      cardTitle : 's<span class="focus">o</span> と s<span class="focus">aw</span>',
+      example : 's<span class="focus">o</span> / s<span class="focus">aw</span>, b<span class="focus">oa</span>t / b<span class="focus">ough</span>t, etc.',
+      description : "日本語ではあまり意識しない o と aw の違いを聞き分けます。（大まかには「オウ」と「オー」に近い違いです。）最初は簡単でも、後半はかなりの難関です。",
+      difficulty : "★★★★☆",
+      comingSoon : false,
+      title : "o と aw の音の違いを聞き分けよう！",
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中で o と aw の音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「so」（oの音）と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「saw」（awの音）と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「so」（o）をタップし、「saw」（aw）を見送ります。",
+            description : "最も基本的な語彙ペアによる練習。",
+            display : {
+              stimA : "so",
+              stimB : "saw",
+              silent : "無音"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "「boat」（o）をタップし、「bought」（aw）を見送ります。",
+            description : "語彙を変更して同じ母音対立を練習する。",
+            display : {
+              stimA : "boat",
+              stimB : "bought",
+              silent : "無音"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "「hole」（o）をタップし、「hall」（aw）を見送ります。",
+            description : "難易度の高い語彙による練習。",
+            display : {
+              stimA : "hole",
+              stimB : "hall",
+              silent : "無音"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "「coal」（o）をタップし、「call」（aw）を見送ります。",
+          description : "未学習語彙による確認テスト。",
+          display : {
+            stimA : "coal",
+            stimB : "call",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "英文モード",
+        title : "英文の聞き分け",
+        summary : "英文の中で o と aw の音を聞き分ける",
+
+        instructions : {
+          tapTitle : "タップする",
+          tap : ["「Is it low?」（oの音）と言うモグラ", "何も言わないモグラ"],
+          ignoreTitle : "見送る",
+          ignore : ["「Is it law?」（awの音）と言うモグラ"],
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : "「Is it low?」（o）をタップし、「Is it law?」（aw）を見送ります。",
+            description : "基本的な英文による練習。",
+            display : {
+              stimA : "Is it low?",
+              stimB : "Is it law?",
+              silent : "無音"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "「Let's pose here.」（o）をタップし、「Let's pause here.」（aw）を見送ります。",
+            description : "語彙を変更して同じ母音対立を練習する。",
+            display : {
+              stimA : "Let's pose here.",
+              stimB : "Let's pause here.",
+              silent : "無音"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "「I need a new bowl.」（o）をタップし、「I need a new ball.」（aw）を見送ります。",
+            description : "難易度の高い語彙による練習。",
+            display : {
+              stimA : "I need a new bowl.",
+              stimB : "I need a new ball.",
+              silent : "無音"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "「He's bold.」（o）をタップし、「He's bald.」（aw）を見送ります。",
+          description : "未学習語彙による確認テスト。",
+          display : {
+            stimA : "He's bold.",
+            stimB : "He's bald.",
+            silent : "無音"
+          }
+        }
+      }
+    },
+
+    BV : {
+      label : "BとV",
+      cardTitle : "BとV",
+      example : "berry / very",
+      description : "日本人には難関の聞き分けの一つ。",
+      difficulty : "★★★☆☆",
+      comingSoon : true
+    },
+
+    Ojisan : {
+      label : "おじさんとおじいさん",
+      cardTitle : "おじさんとおじいさん",
+      example : "おじさん（ojisan） / おじいさん（ojiisan）",
+      description : "日本語学習者向け。現在準備中。",
+      difficulty : "★★★★☆",
+      comingSoon : true
+    }
+
+  },
+
+  en : {
+
+    messages : {
+      challengeLoadFailed : "Failed to load challenge audio.",
+      audioLoadFailed : "Audio data could not be loaded.\nPlease check your connection and try again.",
+      missingAudio : "Required audio file could not be loaded."
+    },
+
+    common : {},
+
+    setSelect : {
+      appTitle : "Sound Mole Game",
+      appSubTitle : "Listen closely, whack the mole!",
+      header : "Choose a Sound Set",
+      myPage : "My Page",
+      recommendation : "We recommend starting with L and R first!",
+      select : "Select",
+      preparing : "In Preparation",
+      comingSoon : "Coming Soon",
+    },
+    modeSelect : {
+      appTitle : "Sound Mole Game",
+      appSubTitle : "Listen closely, whack the mole!",
+      header : "Choose a Mode",
+      play : "Play",
+      backToSet : "Back to Sound Selection"
+    },
+    game : {
+      life : "LIFE",
+      combo : "COMBO",
+      accuracy : "ACC",
+      missionStart : "MISSION START",
+      stageClear : "STAGE CLEAR",
+      gameOver : "GAME OVER",
+      missionComplete : "MISSION COMPLETE",
+      finalTest : "FINAL TEST",
+      start : "Start",
+      continue : "Continue",
+      tap : "Tap",
+      ignore : "Ignore",
+      hint : "Hint",
+      silentMole : "Silent Mole",
+      dontBeDistracted : "Don't get distracted by the mole's voice!",
+      lifeLost : "You ran out of lives.",
+      retry : "Play Again",
+      myPage : "My Page",
+      backToSoundSelect : "Back to Sound Selection",
+      overallRating : "Overall Rating",
+      correctRate : "Accuracy",
+      ratingMessages : {
+        excellent : "Excellent! Your listening is near native level.",
+        good : "You're hearing the difference very well.",
+        growing : "Your ears are gradually improving.",
+        beginner : "Keep going. The breakthrough will come."
+      }
+    },
+    myPage : {
+      appTitle : "Sound Mole Game",
+      appSubTitle : "Listen closely, whack the mole!",
+      header : "My Page",
+      learningRecord : "Learning Record",
+      highestClear : "Highest Clear",
+      playCount : "Play Count",
+      lastPlayed : "Last Played",
+      best : "Best",
+      overallAccuracy : "Overall Accuracy",
+      achieved : "th attempt",
+      playAgain : "Play Again",
+      selectSound : "Select Sound",
+      stage1 : "Stage 1",
+      stage2 : "Stage 2",
+      stage3 : "Stage 3",
+      finalTest : "FINAL TEST",
+      gameOver : "GAME OVER",
+      progress : {
+        none : "Not Cleared",
+        stage1 : "Stage 1",
+        stage2 : "Stage 2",
+        stage3 : "Stage 3",
+        clear : "CLEAR"
+      }
+    },
+
+    LR : {
+      label: "L and R",
+      cardTitle : "L and R",
+      example : "light / right",
+      description : "It may feel impossible at first, but you'll start noticing the difference.",
+      difficulty : "★★★★☆",
+      comingSoon : false,
+      title : "Let's Learn L and R!",
+      word : {
+        label : "Word Mode",
+        title : "Word Listening",
+        summary : "Distinguish sounds within words.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : [
+            'Moles that say "light"',
+            "Silent moles"
+          ],
+          ignoreTitle : "Ignore",
+          ignore : [
+            'Moles that say "right"'
+          ],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : 'Tap "light" and ignore "right".',
+            description : "Learn the difference between L and R with a single speaker.",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "Silent"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "Now there are two speakers.",
+            description : "Practice with multiple speakers.",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "Silent"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "Now there are ten speakers.",
+            description : "Can you distinguish the sounds regardless of the speaker?",
+            display : {
+              stimA : "light",
+              stimB : "right",
+              silent : "Silent"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "All speakers are new.",
+          description : "Check whether your skill transfers to unfamiliar speakers.",
+          display : {
+            stimA : "light",
+            stimB : "right",
+            silent : "Silent"
+          }
+        }
+      },
+
+      sentence : {
+        label : "Sentence Mode",
+        title : "Sentence Listening",
+        summary : "Distinguish sounds within sentences.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : ['Moles that say "I led it."', "Silent moles"],
+          ignoreTitle : "Ignore",
+          ignore : ['Moles that say "I read it."'],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : 'Tap "I led it." and ignore "I read it."',
+            description : "Distinguish L and R inside sentences.",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.",
+              silent : "Silent"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "Now there are two speakers.",
+            description : "Practice with sentences spoken by different speakers.",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.",
+              silent : "Silent"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "Now there are ten speakers.",
+            description : "Can you distinguish the sounds regardless of the speaker?",
+            display : {
+              stimA : "I led it.",
+              stimB : "I read it.",
+              silent : "Silent"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : 'The sentences change to "I collected it." (tap) and "I corrected it." (ignore).',
+          description : "Check whether your listening skill transfers to unfamiliar speakers and sentences.",
+          display : {
+            stimA : "I collected it.",
+            stimB : "I corrected it.",
+            silent : "Silent"
+          }
+        }
+      }
+    },
+
+    FlFr : {
+      label : "Fl and Fr",
+      cardTitle : "Fl and Fr",
+      example : "flute / fruit",
+      description : "Not recommended as your first challenge. Try L and R first.",
+      difficulty : "★★★★★",
+      comingSoon : false,
+      title : "Let's Learn Fl and Fr!!",
+      word : {
+        label : "Word Mode",
+        title : "Word Listening",
+        summary : "Distinguish sounds within words.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : [
+            'Moles that say "flute"',
+            "Silent moles"
+          ],
+          ignoreTitle : "Ignore",
+          ignore : [
+            'Moles that say "fruit"'
+          ],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message :'Tap "flute" and ignore "fruit".',
+            description : "Learn the difference between Fl and Fr with a single speaker.",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "Silent"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "Now there are two speakers.",
+            description : "Practice with multiple speakers.",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "Silent"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "Now there are ten speakers.",
+            description : "Can you distinguish the sounds regardless of the speaker?",
+            display : {
+              stimA : "flute",
+              stimB : "fruit",
+              silent : "Silent"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : "All speakers are new.",
+          description : "Check whether your skill transfers to unfamiliar speakers.",
+          display : {
+            stimA : "flute",
+            stimB : "fruit",
+            silent : "Silent"
+          }
+        }
+      },
+
+      sentence : {
+        label : "Sentence Mode",
+        title : "Sentence Listening",
+        summary : "Distinguish sounds within sentences.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : [
+            'Moles that say "I checked the flame."',
+            "Silent moles"
+          ],
+          ignoreTitle : "Ignore",
+          ignore : [
+            'Moles that say "I checked the frame."'
+          ],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : 'Tap "I checked the flame." and ignore "I checked the frame."',
+            description : "Distinguish Fl and Fr inside sentences.",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "Silent"
+            }
+          },
+          stage2 : {
+            title : "Stage 2",
+            message : "Now there are two speakers.",
+            description : "Practice with sentences spoken by different speakers.",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "Silent"
+            }
+          },
+          stage3 : {
+            title : "Stage 3",
+            message : "Now there are ten speakers.",
+            description : "Can you distinguish the sounds regardless of the speaker?",
+            display : {
+              stimA : "I checked the flame.",
+              stimB : "I checked the frame.",
+              silent : "Silent"
+            }
+          }
+        },
+        challenge : {
+          title : "FINAL TEST",
+          message : 'The sentences change to "Don\'t fly it." (tap) and "Don\'t fry it." (ignore).',
+          description : "Check whether your listening skill transfers to unfamiliar speakers and sentences.",
+          display : {
+            stimA : "Don't fly it.",
+            stimB : "Don't fry it.",
+            silent : "Silent"
+          }
+        }
+      }
+    },
+
+    SoSaw : {
+      label : "so and saw",
+      cardTitle : 's<span class="focus">o</span> and s<span class="focus">aw</span>',
+      example : 's<span class="focus">o</span> / s<span class="focus">aw</span>, b<span class="focus">oa</span>t / b<span class="focus">ough</span>t, etc.',
+      description : "Learn to distinguish the o sound and the aw sound. It may feel easy at first, but the later stages are surprisingly challenging.",
+      difficulty : "★★★★☆",
+      comingSoon : false,
+      title : "Learn to distinguish the o and aw sounds!",
+
+      word : {
+        label : "Word Mode",
+        title : "Word Listening",
+        summary : "Distinguish o and aw sounds in words.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : [
+            'Moles that say "so" (o sound)',
+            "Silent moles"
+          ],
+          ignoreTitle : "Ignore",
+          ignore : [
+            'Moles that say "saw" (aw sound)'
+          ],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : 'Tap "so" (o) and ignore "saw" (aw).',
+            description : "Practice with the most basic word pair.",
+            display : {
+              stimA : "so",
+              stimB : "saw",
+              silent : "Silent"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+            message : 'Tap "boat" (o) and ignore "bought" (aw).',
+            description : "Practice the same vowel contrast in a different word pair.",
+            display : {
+              stimA : "boat",
+              stimB : "bought",
+              silent : "Silent"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+            message : 'Tap "hole" (o) and ignore "hall" (aw).',
+            description : "A more challenging word pair.",
+            display : {
+              stimA : "hole",
+              stimB : "hall",
+              silent : "Silent"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+          message : 'Tap "coal" (o) and ignore "call" (aw).',
+          description : "Final test with a new word pair.",
+          display : {
+            stimA : "coal",
+            stimB : "call",
+            silent : "Silent"
+          }
+        }
+      },
+
+      sentence : {
+        label : "Sentence Mode",
+        title : "Sentence Listening",
+        summary : "Distinguish o and aw sounds in sentences.",
+        instructions : {
+          tapTitle : "Tap",
+          tap : [
+            'Moles that say "Is it low?" (o sound)',
+            "Silent moles"
+          ],
+          ignoreTitle : "Ignore",
+          ignore : [
+            'Moles that say "Is it law?" (aw sound)'
+          ],
+          hintTitle : "Hint",
+          hint : "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+            message : 'Tap "Is it low?" (o) and ignore "Is it law?" (aw).',
+            description : "Practice the contrast in simple sentences.",
+            display : {
+              stimA : "Is it low?",
+              stimB : "Is it law?",
+              silent : "Silent"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+            message : 'Tap "Let\'s pose here." (o) and ignore "Let\'s pause here." (aw).',
+            description : "Practice the same contrast in new sentences.",
+            display : {
+              stimA : "Let's pose here.",
+              stimB : "Let's pause here.",
+              silent : "Silent"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+            message : 'Tap "I need a new bowl." (o) and ignore "I need a new ball." (aw).',
+            description : "A more challenging sentence pair.",
+            display : {
+              stimA : "I need a new bowl.",
+              stimB : "I need a new ball.",
+              silent : "Silent"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+          message : 'Tap "He\'s bold." (o) and ignore "He\'s bald." (aw).',
+          description : "Final test with a new sentence pair.",
+          display : {
+            stimA : "He's bold.",
+            stimB : "He's bald.",
+            silent : "Silent"
+          }
+        }
+      }
+    },
+
+    BV : {
+      label : "B and V",
+      cardTitle : "B and V",
+      example : "berry / very",
+      description : "One of the most difficult contrasts for Japanese learners.",
+      difficulty : "★★★☆☆",
+      comingSoon : true
+    },
+
+    Ojisan : {
+      label : "Ojisan and Ojiisan",
+      cardTitle : "Ojisan and Ojiisan",
+      example : "ojisan / ojiisan",
+      description : "For learners of Japanese. Coming soon.",
+      difficulty : "★★★★☆",
+      comingSoon : true
+    }
+
+  }
+};
+
+const MISSIONS = {
+  LR: {
+    targets: {
+      A: "L",
+      B: "R"
+    },
     modes: {
       word: {
-        label:
-          "単語モード",
-        title:
-          "単語の聞き分け",
-        summary:
-          "単語の中で音を聞き分ける",
+        pattern: "basic",
         stages: [
           {
-            title:
-              "Stage 1",
-            message:
-              "「light」をタップし、「right」を見送ります。",
-            description:
-              "まずは1人の話者でLとRの違いを学ぶ。",
-            display: {
-              stimA: "light",
-              stimB: "right",
-              silent: "無音"
-            },
+            id: "stage1",
             speakers: 1,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 2",
-            message:
-              "話者が2人になります。",
-            description:
-              "複数の話者の発音で練習する。",
-            display: {
-              stimA: "light",
-              stimB: "right",
-              silent: "無音"
-            },
+            id: "stage2",
             speakers: 2,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 3",
-            message:
-              "話者が10人になります。",
-            description:
-              "話者の違いに左右されず聞き分けられるか確認する。",
-            display: {
-              stimA: "light",
-              stimB: "right",
-              silent: "無音"
-            },
+            id: "stage3",
             speakers: 10,
             moleCount: 30,
             life: 10
           }
         ],
-
         challenge: {
-          title:
-            "FINAL TEST",
-          message:
-            "話者がすべて変わります。",
-          description:
-            "学習していない話者で聞き分けられるか確認する。",
-          display: {
-            stimA: "light",
-            stimB: "right",
-            silent: "無音"
-          },
+          id: "challenge",
           speakers: 10,
           moleCount: 30,
           life: 10
         }
       },
-
       sentence: {
-        label:
-          "英文モード",
-        title:
-          "英文の聞き分け",
-        summary:
-          "英文の中で音を聞き分ける",
+        pattern: "basic",
         stages: [
           {
-            title:
-              "Stage 1",
-            message:
-              "「I led it.」をタップし、「I read it.（過去形）」を見送ります。",
-            description:
-              "英文の中でLとRの違いを聞き分ける。",
-            display: {
-              stimA: "I led it.",
-              stimB: "I read it.（過去形）",
-              silent: "無音"
-            },
+            id: "stage1",
             speakers: 1,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 2",
-            message:
-              "話者が2人になります。",
-            description:
-              "異なる話者の英文で練習する。",
-            display: {
-              stimA: "I led it.",
-              stimB: "I read it.",
-              silent: "無音"
-            },
+            id: "stage2",
             speakers: 2,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 3",
-            message:
-              "話者が10人になります。",
-            description:
-              "話者に依存しない聞き分けを目指す。",
-            display: {
-              stimA: "I led it.",
-              stimB: "I read it.",
-              silent: "無音"
-            },
+            id: "stage3",
             speakers: 10,
             moleCount: 30,
             life: 10
           }
         ],
-
         challenge: {
-          title:
-            "FINAL TEST",
-          message:
-            "話者が数人入れ替わり、英文が（タップ）I collected it.と、（見送り）I corrected it.になります。",
-          description:
-            "未知話者・未知英文への転移を確認する。",
-          display: {
-            stimA: "I collected it.",
-            stimB: "I corrected it.",
-            silent: "無音"
-          },
+          id: "challenge",
           speakers: 10,
           moleCount: 30,
           life: 10
@@ -906,175 +1809,152 @@ const MISSIONS = {
   },
 
   FlFr: {
-    label: "FlとFr",
-    title: "FlとFrを聞き分けよう！",
-
     targets: {
       A: "Fl",
       B: "Fr"
     },
-
     modes: {
       word: {
-        label:
-          "単語モード",
-        title:
-          "単語の聞き分け",
-        summary:
-          "単語の中で音を聞き分ける",
+        pattern: "basic",
         stages: [
           {
-            title:
-              "Stage 1",
-            message:
-              "「flute」をタップし、「fruit」を見送ります。",
-            description:
-              "まずは1人の話者でFlとFrの違いを学ぶ。",
-            display: {
-              stimA: "flute",
-              stimB: "fruit",
-              silent: "無音"
-            },
+            id: "stage1",
             speakers: 1,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 2",
-            message:
-              "話者が2人になります。",
-            description:
-              "複数の話者の発音で練習する。",
-            display: {
-              stimA: "flute",
-              stimB: "fruit",
-              silent: "無音"
-            },
+            id: "stage2",
             speakers: 2,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 3",
-            message:
-              "話者が10人になります。",
-            description:
-              "話者の違いに左右されず聞き分けられるか確認する。",
-            display: {
-              stimA: "flute",
-              stimB: "fruit",
-              silent: "無音"
-            },
+            id: "stage3",
             speakers: 10,
             moleCount: 30,
             life: 10
           }
         ],
-
         challenge: {
-          title:
-            "FINAL TEST",
-          message:
-            "話者がすべて変わります。",
-          description:
-            "学習していない話者で聞き分けられるか確認する。",
-          display: {
-            stimA: "flute",
-            stimB: "fruit",
-            silent: "無音"
-          },
+          id: "challenge",
           speakers: 10,
           moleCount: 30,
           life: 10
         }
       },
-
       sentence: {
-        label:
-          "英文モード",
-        title:
-          "英文の聞き分け",
-        summary:
-          "英文の中で音を聞き分ける",
+        pattern: "basic",
         stages: [
           {
-            title:
-              "Stage 1",
-            message:
-              "「I checked the flame.」をタップし、「I checked the frame.」を見送ります。",
-            description:
-              "英文の中でFlとFrの違いを聞き分ける。",
-            display: {
-              stimA: "I checked the flame.",
-              stimB: "I checked the frame.",
-              silent: "無音"
-            },
+            id: "stage1",
             speakers: 1,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 2",
-            message:
-              "話者が2人になります。",
-            description:
-              "異なる話者の英文で練習する。",
-            display: {
-              stimA: "I checked the flame.",
-              stimB: "I checked the frame.",
-              silent: "無音"
-            },
+            id: "stage2",
             speakers: 2,
             moleCount: 30,
             life: 10
           },
-
           {
-            title:
-              "Stage 3",
-            message:
-              "話者が10人になります。",
-            description:
-              "話者に依存しない聞き分けを目指す。",
-            display: {
-              stimA: "I checked the flame.",
-              stimB: "I checked the frame.",
-              silent: "無音"
-            },
+            id: "stage3",
             speakers: 10,
             moleCount: 30,
             life: 10
           }
         ],
-
         challenge: {
-          title:
-            "FINAL TEST",
-          message:
-            "話者が数人入れ替わり、英文が（タップ）Don't fly it.と、（見送り）Don't fry it.になります。",
-          description:
-            "未知話者・未知英文への転移を確認する。",
-          display: {
-            stimA: "Don't fly it.",
-            stimB: "Don't fry it.",
-            silent: "無音"
-          },
+          id: "challenge",
           speakers: 10,
           moleCount: 30,
           life: 10
         }
       }
     }
-  }
+  },
+
+  SoSaw: {
+    targets: {
+      A: "So",
+      B: "Saw"
+    },
+    modes: {
+      word: {
+        pattern: "ladder",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 3,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 3,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 2,
+          moleCount: 30,
+          life: 10
+        }
+      },
+      sentence: {
+        pattern: "ladder",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 3,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 3,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 2,
+          moleCount: 30,
+          life: 10
+        }
+      }
+    }
+  },
+
+  BV: {},
+
+  Ojisan: {}
 
 };
 
+const MISSION_ORDER = [
+  "LR",
+  "SoSaw",
+  "FlFr",
+  "BV",
+  "Ojisan"
+];
 
   const el = (id) => document.getElementById(id);
   const holes = [...document.querySelectorAll(".hole")];
@@ -1092,8 +1972,7 @@ function show(id) {
     "setSelect",
     "modeSelect",
     "play",
-    "myPage",
-    "history"
+    "myPage"
   ].forEach((s) => {
     const on = s === id;
     el(s).classList.toggle("show", on);
@@ -1105,24 +1984,108 @@ function show(id) {
   }
 }
 
-function updateModeSelectScreen() {
-  const mission = currentMission();
-  el("currentSetLabel").textContent = mission.title;
+function renderMissionCards(){
+  const container = el("missionList");
+  container.innerHTML = "";
 
-  //el("modeWord").textContent = mission.modes.word.label;
-  //el("modeSentence").textContent = mission.modes.sentence.label;
-  el("modeWord").textContent = "プレイする";
-  el("modeSentence").textContent = "プレイする";
+  MISSION_ORDER.forEach(id => {
+    const text = textItem(id);
+    if(!text){
+      return;
+    }
+    const isComingSoon = text.comingSoon === true;
+    const card = document.createElement("div");
 
-  el("modeWordTitle").textContent = mission.modes.word.label;
-  el("modeSentenceTitle").textContent = mission.modes.sentence.label;
+    card.className = isComingSoon
+        ? "mission-card coming-soon"
+        : "mission-card";
 
-  el("modeWordSummary").textContent = mission.modes.word.summary;
-  el("modeSentenceSummary").textContent = mission.modes.sentence.summary;
+    const buttonHtml =
+      isComingSoon
+        ? `
+          <button
+            type="button"
+            disabled>
+            ${textGroup("setSelect").comingSoon}
+          </button>
+        `
+        : `
+          <button
+            type="button"
+            data-mission="${id}">
+            ${textGroup("setSelect").select}
+          </button>
+        `;
+
+    card.innerHTML = `
+      <h2>${text.cardTitle}</h2>
+      <div class="difficulty">
+        ${text.difficulty || ""}
+      </div>
+      <p>
+        ${text.example || ""}
+      </p>
+      <p class="mission-desc">
+        ${text.description || ""}
+      </p>
+      ${buttonHtml}
+    `;
+    container.appendChild(card);
+  });
 }
+
+function updateSetSelectScreen(){
+  const t = textGroup("setSelect");
+  el("setSelectTitle").textContent = t.appTitle;
+  el("setSelectSubTitle").textContent = t.appSubTitle;
+  el("setSelectHeader").textContent = t.header;
+  el("openMyPage").textContent = t.myPage;
+  el("setSelectRecommendation").textContent = t.recommendation;
+
+  renderMissionCards();
+}
+
+function updateModeSelectTexts(){
+  const t = textGroup("modeSelect");
+  el("modeSelectTitle").textContent = t.appTitle;
+  el("modeSelectSubTitle").textContent = t.appSubTitle;
+  el("modeSelectHeader").textContent = t.header;
+  el("backToSet").textContent = t.backToSet;
+  el("modeWord").textContent = t.play;
+  el("modeSentence").textContent = t.play;
+}
+
+function updateModeSelectScreen() {
+  const missionText = currentMissionText();
+  el("currentSetLabel").textContent = missionText.title;
+  el("modeWordTitle").textContent = missionText.word.label;
+  el("modeSentenceTitle").textContent = missionText.sentence.label;
+  el("modeWordSummary").textContent = missionText.word.summary;
+  el("modeSentenceSummary").textContent = missionText.sentence.summary;
+  updateModeSelectTexts();
+}
+
+function updateGameTexts(){
+  const t = textGroup("game");
+  el("lifeLabel").textContent = t.life;
+  el("comboLabel").textContent = t.combo;
+  el("accuracyLabel").textContent = t.accuracy;
+}
+
+function updateMyPageTexts(){
+  const t = textGroup("myPage");
+  el("myPageTitle").textContent = t.appTitle;
+  el("myPageSubTitle").textContent = t.appSubTitle;
+  el("myPageHeader").textContent = t.header;
+}
+
 
 function currentMission() {
   return MISSIONS[currentSet];
+}
+
+function currentContentKey(){
+  return `${currentSet}_${currentMode}`;
 }
 
 function currentModeData() {
@@ -1141,29 +2104,25 @@ function currentStage() {
 }
 
 function showStageStart() {
-  const mission = currentMission();
-  const stage = currentStageData();
-  //el("overlayTitle").textContent = stage.title;
+  const stageText = currentStageText();
+  const modeText = currentModeText();
+  const instructions = modeText.instructions;
+
+  const tapHtml = instructions.tap.map(item => `・${item}`).join("<br>");
+  const ignoreHtml = instructions.ignore.map(item => `・${item}`).join("<br>");
+
   // Stage1だけ
   if(game.stageId === 1){
-    el("overlayTitle").textContent = "MISSION START";
+    el("overlayTitle").textContent = textGroup("game").missionStart;
     el("overlayBody").innerHTML = `
-      <p><strong>タップする</strong></p>
-      <p>
-        ・「${stage.display.stimA}」と言うモグラ<br>
-        ・何も言わないモグラ
-      </p>
+      <p><strong>${instructions.tapTitle}</strong></p>
+      <p>${tapHtml}</p>
       <hr>
-      <p><strong>見送る</strong></p>
-      <p>
-        ・「${stage.display.stimB}」と言うモグラ
-      </p>
+      <p><strong>${instructions.ignoreTitle}</strong></p>
+      <p>${ignoreHtml}</p>
       <hr>
-      <p><strong>ヒント</strong></p>
-      <p>
-        モグラの鳴き声に<br>
-        気を取られないように！
-      </p>
+      <p><strong>${instructions.hintTitle}</strong></p>
+      <p>${instructions.hint}</p>
       <hr>
       <p>
         [F] [G] [H] [J]
@@ -1171,20 +2130,20 @@ function showStageStart() {
       <button
         id="overlayStart"
         type="button">
-        Start
-      </button>
+        ${textGroup("game").start}
+       </button>
     `;
   } else {
-    el("overlayTitle").textContent = stage.title;
+    el("overlayTitle").textContent = stageText.title;
     el("overlayBody").innerHTML = `
       <p>
-        ${stage.message}
+        ${stageText.message}
       </p>
       <hr>
       <button
         id="overlayStart"
         type="button">
-        Start
+        ${textGroup("game").start}
       </button>
     `;
   }
@@ -1193,27 +2152,31 @@ function showStageStart() {
 }
 
 function showStageClear() {
+  updateProgressByClear(
+    `stage${game.stageId}`
+  );
   const targets = currentMission().targets;
-  const stage = currentStageData();
+  const stageText = currentStageText();
   const acc = accuracyFrom(game.stageRecords);
-  el("overlayTitle").textContent = "STAGE CLEAR";
+  el("overlayTitle").textContent = textGroup("game").stageClear;
   el("overlayBody").innerHTML = `
     <p class="section-title">
-      正答率：${acc}%</p>
-    <p>
-      ${stage.display.stimA}：${statTextFrom(game.stageRecords,targets.A)}
+      ${textGroup("game").correctRate}：${acc}%
     </p>
-    <p>
-       ${stage.display.stimB}：${statTextFrom(game.stageRecords,targets.B)}
-    </p>
-    <p>
-       ${stage.display.silent}：${statTextFrom(game.stageRecords,"無音")}
-    </p>
+    <div class="result-row">
+      ${stageText.display.stimA}：${statTextFrom(game.stageRecords,targets.A)}
+    </div>
+    <div class="result-row">
+      ${stageText.display.stimB}：${statTextFrom(game.stageRecords,targets.B)}
+    </div>
+    <div class="result-row">
+      ${stageText.display.silent}：${statTextFrom(game.stageRecords,"silent")}
+    </div>
     <hr>
     <button
       id="continueBtn"
       type="button">
-      Continue
+      ${textGroup("game").continue}
     </button>
   `;
   el("overlay").classList.remove("hidden");
@@ -1238,18 +2201,22 @@ function showStageClear() {
 }
 
 function showMissionComplete() {
+  updateBestRecords();
+  updateProgressByClear("clear");
   const rating = missionRating(lastRecords);
   const stars = ratingStars(rating);
+
   const mission = currentMission();
-  const modeData = mission.modes[currentMode];
-  const title = mission.title;
+  const modeData = currentModeData();
+  const modeText = currentModeText();
+
   const display = mission.targets;
   const results = game.stageResults;
   const stagesHtml = modeData.stages.map((stage, index) => {
     const result = results.find(r => r.stageId === index + 1);
     return `
       <p>
-        ${stage.title} : ${result?.accuracy ?? "-"}%
+        ${modeText.stages[`stage${index+1}`].title} : ${result?.accuracy ?? "-"}%
       </p>
     `;
   }).join("");
@@ -1257,12 +2224,12 @@ function showMissionComplete() {
   const rec = lastRecords;
   const correct = rec.filter(r => r.result === "正解").length;
   const accuracy = rec.length ? Math.round(correct * 100 / rec.length) : 0;
-  el("overlayTitle").textContent = "MISSION COMPLETE";
+  el("overlayTitle").textContent = textGroup("game").missionComplete;
   el("overlayBody").innerHTML = `
 
     <div class="rating-box">
       <p class="section-title">
-        総合評価
+        ${textGroup("game").overallRating}
       </p>
       <div class="rating-stars">
         ${stars}
@@ -1277,34 +2244,30 @@ function showMissionComplete() {
 
       ${stagesHtml}
     <p>
-      ${modeData.challenge.title} : ${challenge?.accuracy ?? "-"}%
+      ${modeText.challenge.title} : ${challenge?.accuracy ?? "-"}%
     </p>
     <hr>
-    <p>
-     ${display.A}：${statTextFrom(lastRecords, display.A)}
-    </p>
-    <p>
+    <div class="result-row">
+      ${display.A}：${statTextFrom(lastRecords, display.A)}
+    </div>
+    <div class="result-row">
       ${display.B}：${statTextFrom(lastRecords, display.B)}
-    </p>
-    <p>
-      無音：${statTextFrom(lastRecords, "無音")}
-    </p>
+    </div>
+    <div class="result-row">
+      ${modeText.challenge.display.silent}：${statTextFrom(lastRecords, "silent")}
+    </div>
     <hr>
     <div class="row" style="justify-content:center; margin-top:16px;">
       <button id="resultBtn" type="button">
-        マイページへ
+        ${textGroup("game").myPage}
       </button>
       <button id="homeBtn" type="button">
-        音選択へ戻る
+        ${textGroup("game").backToSoundSelect}
       </button>
     </div>
   `;
   el("overlay").classList.remove("hidden");
-  el("resultBtn").onclick = () => {
-    el("overlay").classList.add("hidden");
-    renderMyPage();
-    show("myPage");
-  };
+  el("resultBtn").onclick = openMyPage;
   el("homeBtn").onclick = () => {
     el("overlay").classList.add("hidden");
     show("setSelect");
@@ -1313,27 +2276,25 @@ function showMissionComplete() {
 }
 
 function showChallengeStart() {
-  const stage = currentStageData();
-  el("overlayTitle").textContent = currentModeData().challenge.title;
+  const stageText = currentStageText();
+  el("overlayTitle").textContent = stageText.title;
   el("overlayBody").innerHTML = `
     <hr>
     <p>
-      ${stage.message}
+      ${stageText.message}
     </p>
     <hr>
     <button
       id="challengeStartBtn"
       type="button">
-      Start
+      ${textGroup("game").start}
     </button>
   `;
   el("overlay").classList.remove("hidden");
   el("challengeStartBtn").onclick = async () => {
     const failed = await preloadAudioAssets("challenge");
     if(failed.length){
-      alert(
-        "Challenge音声の読み込みに失敗しました"
-      );
+      alert(message("challengeLoadFailed"));
       return;
     }
     game.life = currentModeData().challenge.life;
@@ -1354,58 +2315,72 @@ function showChallengeStart() {
 }
 
 function showGameOver() {
+  updateBestRecords();
   const targets = currentMission().targets;
-  const stage = currentStageData();
+  const stageText = currentStageText();
   const acc = accuracyFrom(game.stageRecords);
-  el("overlayTitle").textContent = "GAME OVER";
+  el("overlayTitle").textContent = textGroup("game").gameOver;
   el("overlayBody").innerHTML = `
     <p>
-      ライフがなくなりました
+      ${textGroup("game").lifeLost}
     </p>
     <hr>
     <p>
-      正答率：${acc}%</p>
-    <p>
-      ${stage.display.stimA}：${statTextFrom(game.stageRecords,targets.A)}
+      ${textGroup("game").correctRate}：${acc}%
     </p>
-    <p>
-      ${stage.display.stimB}：${statTextFrom(game.stageRecords,targets.B)}
-    </p>
-    <p>
-      ${stage.display.silent}：${statTextFrom(game.stageRecords,"無音")}
-    </p>
+
+    <div class="result-row">
+      ${stageText.display.stimA}：${statTextFrom(game.stageRecords,targets.A)}
+    </div>
+    <div class="result-row">
+      ${stageText.display.stimB}：${statTextFrom(game.stageRecords,targets.B)}
+    </div>
+    <div class="result-row">
+      ${stageText.display.silent}：${statTextFrom(game.stageRecords,"silent")}
+    </div>
+
     <hr>
     <button
       id="retryBtn"
       type="button">
-      もう一度プレイ
+      ${textGroup("game").retry}
     </button>
+
+    <br><br>
+    <button
+      id="myPageBtn"
+      type="button">
+      ${textGroup("game").myPage}
+    </button>
+
     <br><br>
     <button
       id="homeBtn"
       type="button">
-      音選択へ戻る
+      ${textGroup("game").backToSoundSelect}
     </button>
   `;
   el("overlay").classList.remove("hidden");
-  el("retryBtn").onclick = () => {
-    el("overlay").classList.add("hidden");
-    show("modeSelect");
-  };
+  el("retryBtn").onclick = replayCurrentMode;
   el("homeBtn").onclick = () => {
     el("overlay").classList.add("hidden");
     show("setSelect");
   };
+  el("myPageBtn").onclick = openMyPage;
   el("overlay").querySelector(".overlay-panel").scrollTop = 0;
+}
+
+function openMyPage() {
+  el("overlay").classList.add("hidden");
+  renderMyPage();
+  show("myPage");
 }
 
 function bindOverlayStart() {
   el("overlayStart").onclick = async () => {
     const failed = await preloadAudioAssets("normal");
     if(failed.length){
-      alert(
-        "音声データの読み込みが完了しませんでした。\n通信状況を確認してもう一度お試しください。"
-      );
+      alert(message("audioLoadFailed"));
       return;
     }
     el("overlay")
@@ -1422,12 +2397,6 @@ function bindOverlayStart() {
     return Math.floor(Math.random() * n);
   }
 
-  function pickType() {
-    const r = Math.random();
-    if (r < 0.4) return "A";
-    if (r < 0.8) return "B";
-    return "silent";
-  }
   function speedAt(i) {
     const p = i / Math.max(1, currentStage().moleCount - 1);
     const trend = 1 + p * 0.7;
@@ -1469,18 +2438,6 @@ function bindOverlayStart() {
       a.mozPreservesPitch = true;
       a.webkitPreservesPitch = true;
       const actualRate = Math.max(minRate, Math.min(maxRate, rate));
-
-//for debug
-console.log(
-  "[Rate]",
-  src,
-  "requested=",
-  rate,
-  "actual=",
-  actualRate
-);
-//
-
       a.playbackRate = actualRate;
       const t = setTimeout(() => finish(0, false), 1000);
       a.addEventListener("error", () => { clearTimeout(t); finish(0, false); });
@@ -1563,42 +2520,6 @@ function accuracyFrom(records){
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ games: smaller }));
       } catch (_) {}
     }
-    updateLogCount();
-  }
-
-  function clearLogs() {
-    localStorage.removeItem(STORAGE_KEY);
-    lastRecords = [];
-    updateLogCount();
-    alert("保存済みのプレイログを削除しました。");
-  }
-
-  function updateLogCount() {
-    const count = loadGames().length;
-    el("logCount").textContent = `保存済みゲーム数: ${count}`;
-  }
-
-  function csvEscape(v) {
-    const s = v == null ? "" : String(v);
-    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  }
-
-  function toCsv(rows) {
-    const head = ["ユーザー名","プレイ日時","ステージモード","出現音声","話者ID","正誤","反応速度（ミリ秒）"];
-    const body = rows.map((r) => [
-      r.user, r.time, r.mode, r.stim, r.speakerId, r.result, r.rt == null ? "" : r.rt
-    ].map(csvEscape).join(","));
-    return "\uFEFF" + [head.join(","), ...body].join("\r\n");
-  }
-
-  function downloadCsv(name, rows) {
-    const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    a.click();
-    URL.revokeObjectURL(a.href);
   }
 
   function hud() {
@@ -1633,6 +2554,7 @@ function accuracyFrom(records){
     const games = loadGames();
     games.push({ at: new Date().toISOString(), set: game.set, mode: game.mode, challenge: game.challenge, score: game.score, records: game.records.slice() });
     saveGames(games);
+    updateUserProgress();
     lastRecords = game.records.slice();
     setTimeout(() => {
       const acc = accuracyFrom(game.stageRecords);
@@ -1661,7 +2583,7 @@ function accuracyFrom(records){
       stim = targets.B;
     }
     else {
-      stim = "無音";
+      stim = "silent";
     }
     const rec = {
       user: game.user,
@@ -1771,15 +2693,12 @@ function accuracyFrom(records){
   }
 
 /**
- * モグラ生成処理
+ * モグラ表示処理
  *
- * 処理手順
  * 1. 出現位置決定
- * 2. A/B/無音決定
- * 3. 話者決定
- * 4. 音声再生
- * 5. 反応受付
- * 6. 次モグラ予約
+ * 2. 問題取得
+ * 3. 音声再生
+ * 4. 反応受付
  */
   async function spawn() {
     if (!game || game.ended || game.spawned >= currentStage().moleCount || game.life <= 0) {
@@ -1787,26 +2706,24 @@ function accuracyFrom(records){
       finishIfNeeded();
       return;
     }
+
     game.spawning = true;
     const used = occupy();
     const free = [0, 1, 2, 3].filter((i) => !used.includes(i));
     const hole = (free.length ? free : [0, 1, 2, 3])[rand(free.length || 4)];
-    //最初の２匹をsilentではないようにする。
-    let kind;
-    if (game.spawned < 2) {
-      kind = Math.random() < 0.5 ? "A" : "B";
-    } else {
-      kind = pickType();
-    }
-    const stage = currentStage();
-    let speaker;
-    if (stage.speakers === 1) {
-      speaker = game.speaker0;
-    } else if (stage.speakers === 2) {
-      speaker = Math.random() < 0.5 ? game.speaker0 :game.speaker1;
-    } else {
-      speaker = rand(10);
-    }
+
+    const question = currentQuestion();
+    const kind = question.kind;
+    const speaker = question.speaker;
+
+// for debug.
+console.log(
+  "[Spawn]",
+  game.stageId,
+  game.spawned,
+  question
+);
+
     const rate = speedAt(game.spawned);
     const mole = {
       hole, kind, speaker, speakerId: "", time: new Date().toISOString(),
@@ -1817,7 +2734,7 @@ function accuracyFrom(records){
     setHole(hole, "up");
     const audio = await playStimulus(kind, speaker, rate);
     if (audio.missing) {
-      alert("必要な音声ファイルを読み込めませんでした。");
+      alert(message("requiredAudioMissing"));
       game.ended = true;
       return;
     }
@@ -1829,17 +2746,6 @@ function accuracyFrom(records){
     }
     const linger = Math.min(audio.ms * POST_AUDIO_LINGER_RATIO, MAX_LINGER_MS);
     mole.lingerTimer = setTimeout(() => onTimeout(mole), linger);
-  }
-
-  async function checkAudioFile(src) {
-    return new Promise((resolve) => {
-      const a = new Audio();
-      const ok = () => resolve(true);
-      const ng = () => resolve(false);
-      a.addEventListener("canplaythrough", ok, { once: true });
-      a.addEventListener("error", ng, { once: true });
-      a.src = src;
-    });
   }
 
   async function preloadAudio(src) {
@@ -1876,16 +2782,101 @@ function accuracyFrom(records){
     return failed;
   }
 
-function createStageSpeakers() {
+
+
+// 以下いくつかの関数と定数は問題生成に関するもの.
+
+function createQuestion(
+  kind,
+  speaker
+){
+  return {
+    kind,
+    speaker
+  };
+}
+
+function randomKind(allowSilent = true){
+  const r = Math.random();
+  if(!allowSilent){
+    return r < 0.5 ? "A" : "B";
+  }
+  if(r < 0.4){
+    return "A";
+  }
+  if(r < 0.8){
+    return "B";
+  }
+  return "silent";
+}
+
+function createQuestions(count, speakerSelector){
+  const questions = [];
+  for(let i = 0; i < count; i++){
+    const kind = randomKind(i >= 2);
+    questions.push(createQuestion(kind, speakerSelector()));
+  }
+  return questions;
+}
+
+const QUESTION_PATTERNS = {
+  basic : createBasicQuestions,
+  ladder : createLadderQuestions
+};
+
+function createBasicQuestions(){
   const speaker0 = rand(10);
   let speaker1;
-  do {
+  do{
     speaker1 = rand(10);
-  } while(speaker1 === speaker0);
+  }while(
+    speaker1 === speaker0
+  );
+
   return {
-    speaker0,
-    speaker1
+    stages : [
+      createQuestions(30, () => speaker0),
+      createQuestions(30, () => Math.random() < 0.5 ? speaker0 : speaker1),
+      createQuestions(30, () => rand(10))
+    ],
+    finalTest : createQuestions(30, () => rand(10))
   };
+}
+
+function createLadderQuestions(){
+  const stage1Speakers = [0,1,2];
+  const stage2Speakers = [3,4,5];
+  const stage3Speakers = [6,7];   //[0,1,2,3,4,5,6,7];
+  const finalSpeakers = [8,9];   //[0,1,2,3,4,5,6,7,8,9];
+
+  return {
+    stages : [
+      createQuestions(30, () => stage1Speakers[rand(stage1Speakers.length)]),
+      createQuestions(30, () => stage2Speakers[rand(stage2Speakers.length)]),
+      createQuestions(30, () => stage3Speakers[rand(stage3Speakers.length)])
+    ],
+    finalTest : createQuestions(30, () => finalSpeakers[rand(finalSpeakers.length)])
+  };
+}
+
+function currentQuestion(){
+  if(game.challenge){
+    return game.questions.finalTest[
+      game.spawned
+    ];
+  }
+  return game.questions.stages[
+    game.stageId - 1
+  ][
+    game.spawned
+  ];
+}
+
+
+function replayCurrentMode(){
+  el("overlay")
+    .classList.add("hidden");
+  startGame();
 }
 
 /**
@@ -1899,14 +2890,16 @@ function createStageSpeakers() {
  */
   async function startGame() {
     ensureAudio();
-    const speakers = createStageSpeakers();
+    const pattern = currentModeData().pattern;
+    const questions = QUESTION_PATTERNS[pattern]();
+
     game = {
       set: currentSet,
       mode: currentMode,
       missionId: 1,
       stageId: 1,
       challenge: false,
-      user: el("name").value.trim(),
+      user: userData.profile.userName,
       life: currentModeData().stages[0].life,
       combo: 0,
       score: 0,
@@ -1915,12 +2908,18 @@ function createStageSpeakers() {
       records: [],
       stageRecords: [],
       stageResults: [],
-      speaker0: speakers.speaker0,
-      speaker1: speakers.speaker1,
+      questions: questions,
       ended: false,
       spawning: false,
       nextTimer: null
     };
+
+    const key = currentContentKey();
+    const progress =
+      ensureProgress(key);
+    progress.playCount++;
+    saveUserData(userData);
+
     holes.forEach((h, i) => { h.className = "hole slot" + i; });
     hud();
     show("play");
@@ -1928,56 +2927,311 @@ function createStageSpeakers() {
     el("overlay").classList.remove("hidden");
   }
 
-  function pct(n, d) {
-    if (!d) return "-";
-    return Math.round((n / d) * 1000) / 10 + "%";
+function detectNativeLanguage(){
+  const lang = navigator.language.toLowerCase();
+  if(lang.startsWith("ja")){
+    return "ja";
   }
+  if(lang.startsWith("en")){
+    return "en";
+  }
+  return "other";
+}
 
-  function summarizeGame(gameData) {
-    const targets = currentMission().targets;
-    const records = gameData.records || [];
-    const score = gameData.score ?? records.filter(r => r.result === "正解").length * 100;
-    const avgRtList = records.filter(r => r.result === "正解" && r.rt != null);
-    const avgRt = avgRtList.length ? Math.round( avgRtList.reduce((a, r) => a + r.rt, 0) / avgRtList.length) : null;
-    const rate = (stim) => {
-      const sub = records.filter(r => r.stim === stim);
-      if (!sub.length)
-        return "-";
-      const ok = sub.filter(r => r.result === "正解").length;
-      return Math.round(ok / sub.length * 100);
+function createDefaultUserData(){
+  const lang = detectNativeLanguage();
+  return {
+    profile : {
+      userType : "guest",
+      userName : "Guest User",
+      nativeLanguage : lang,
+      language : lang === "en" ? "en" : "ja"
+    },
+    progress : {}
+  };
+}
+
+function setLanguage(lang){
+  userData.profile.language = lang;
+  saveUserData(userData);
+  updateSetSelectScreen();
+  updateModeSelectTexts();
+  updateGameTexts();
+  updateMyPageTexts();
+  if(currentSet){
+    updateModeSelectScreen();
+  }
+}
+
+function loadUserData(){
+  try{
+    const raw =
+      localStorage.getItem(USER_DATA_KEY);
+    if(!raw){
+      const data =
+        createDefaultUserData();
+      saveUserData(data);
+      return data;
+    }
+    return JSON.parse(raw);
+  }
+  catch(err){
+    console.error(err);
+    const data =
+      createDefaultUserData();
+    saveUserData(data);
+    return data;
+  }
+}
+
+function ensureProgress(key){
+  if(!userData.progress[key]){
+    userData.progress[key] = {
+      playCount : 0,
+      progress : "none",
+      lastPlayed : null,
+      best : []
     };
-    return {score, avgRt, a: rate(targets.A), b: rate(targets.B), s: rate("無音")
+  }
+  return userData.progress[key];
+}
+
+const PROGRESS_ORDER = {
+  none : 0,
+  stage1 : 1,
+  stage2 : 2,
+  stage3 : 3,
+  clear : 4
+};
+
+function saveUserData(data){
+  localStorage.setItem(
+    USER_DATA_KEY,
+    JSON.stringify(data)
+  );
+}
+
+function currentRunProgress(){
+  const challenge =
+    game.stageResults.find(
+      r => r.stageId === "challenge"
+    );
+  if(challenge){
+    return "clear";
+  }
+  return game.stageId > currentModeData().stages.length
+    ? `stage${currentModeData().stages.length}`
+    : `stage${game.stageId}`;
+}
+
+function updateProgressByClear(level){
+  const key = currentContentKey();
+  const progress =
+    ensureProgress(key);
+  const currentRank =
+    PROGRESS_ORDER[
+      progress.progress
+    ] || 0;
+  const newRank =
+    PROGRESS_ORDER[
+      level
+    ] || 0;
+  if(newRank > currentRank){
+    progress.progress = level;
+  }
+  saveUserData(userData);
+}
+
+function updateUserProgress(){
+  const key = currentContentKey();
+  const progress =
+    ensureProgress(key);
+  progress.lastPlayed =
+    new Date().toISOString();
+  saveUserData(userData);
+}
+
+function accuracyOf(records){
+  if(!records.length){
+    return 0;
+  }
+  const correct =
+    records.filter(
+      r => r.result === "正解"
+    ).length;
+  return Math.round(
+    correct * 100 / records.length
+  );
+}
+
+function createStageResult(
+  result,
+  fallbackAccuracy = null
+){
+  if(result){
+    return {
+      accuracy : result.accuracy,
+      cleared : true
     };
   }
-
-  function renderHistory() {
-    const games = loadGames().slice().reverse();
-    const html = games.map(g => {
-      const stat = summarizeGame(g);
-      return `
-        <div style="
-          margin-bottom:16px;
-          padding:12px;
-          background:#c4c4c4;
-        ">
-          <p>${new Date(g.at)
-                .toLocaleString()}</p>
-          <p>スコア:
-             ${stat.score}</p>
-          <p>L:
-             ${stat.a}%</p>
-          <p>R:
-             ${stat.b}%</p>
-          <p>無音:
-             ${stat.s}%</p>
-          <p>平均反応:
-             ${stat.avgRt ?? "-"} ms</p>
-        </div>
-      `;
-      }).join("");
-    el("historyList").innerHTML = html || "<p>履歴なし</p>";
+  if(fallbackAccuracy != null){
+    return {
+      accuracy : fallbackAccuracy,
+      cleared : false
+    };
   }
+  return null;
+}
 
+function createBestRecord(){
+  const failedAccuracy = game.life <= 0 ? accuracyFrom(game.stageRecords) : null;
+  const failedStage = game.life <= 0 ? currentRunProgress() : null;
+  const failedInChallenge = game.challenge && game.life <= 0;
+
+  const stage1 =
+    game.stageResults.find(
+      r => r.stageId === 1
+    );
+  const stage2 =
+    game.stageResults.find(
+      r => r.stageId === 2
+    );
+  const stage3 =
+    game.stageResults.find(
+      r => r.stageId === 3
+    );
+  const finalTest =
+    game.stageResults.find(
+      r => r.stageId === "challenge"
+    );
+
+  return {
+    runProgress : currentRunProgress(),
+    overallAccuracy : accuracyOf(game.records),
+
+stage1 :
+  createStageResult(
+    stage1,
+    failedStage === "stage1"
+      ? failedAccuracy
+      : null
+  ),
+
+stage2 :
+  createStageResult(
+    stage2,
+    failedStage === "stage2"
+      ? failedAccuracy
+      : null
+  ),
+
+stage3 :
+  createStageResult(
+    stage3,
+    failedStage === "stage3"
+      ? failedAccuracy
+      : null
+  ),
+
+finalTest :
+  createStageResult(
+    finalTest,
+    failedInChallenge
+      ? failedAccuracy
+      : null
+  ),
+
+    playCount :
+      ensureProgress(
+        currentContentKey()
+      ).playCount,
+    achievedAt :
+      new Date().toLocaleDateString("ja-JP"),
+    records :
+      structuredClone(
+        game.records
+      )
+  };
+}
+
+function updateBestRecords(){
+  const key =
+    currentContentKey();
+  const progress =
+    ensureProgress(key);
+  const bestRecord =
+    createBestRecord();
+  progress.best.push(
+    bestRecord
+  );
+  progress.best.sort((a, b) => {
+  const progressDiff =
+    PROGRESS_ORDER[b.runProgress] - PROGRESS_ORDER[a.runProgress];
+  if(progressDiff){
+    return progressDiff;
+  }
+  if(b.overallAccuracy !== a.overallAccuracy){
+    return (b.overallAccuracy - a.overallAccuracy);
+  }
+  return (a.playCount - b.playCount);
+});
+  progress.best = progress.best.slice(0, 3);
+  saveUserData(userData);
+}
+
+function currentLanguage(){
+  return (
+    userData?.profile?.language || "ja"
+  );
+}
+
+function message(key){
+  return (
+    TEXT[currentLanguage()]?.messages?.[key]
+    || TEXT.en?.messages?.[key]
+    || TEXT.ja?.messages?.[key]
+    || key
+  );
+}
+
+function textGroup(name){
+  return TEXT[
+    currentLanguage()
+  ]?.[
+    name
+  ];
+}
+
+// ユーザーの希望する言語がない場合、自動的に優先的に表示される言語を決める。（１英語、２日本語の順位にしておく）.
+function textItem(key){
+  const lang = currentLanguage();
+  if(TEXT[lang]?.[key]){
+    return TEXT[lang][key];
+  }
+  console.warn(`[Missing Translation] ${lang}.${key}`);
+  return (
+    TEXT.en?.[key]
+    || TEXT.ja?.[key]
+    || null
+  );
+}
+
+function currentMissionText(){
+  return textItem(currentSet);
+}
+
+function currentModeText(){
+  return currentMissionText()?.[currentMode];
+}
+
+function currentStageText(){
+  const modeText = currentModeText();
+  if(game?.challenge){
+    return modeText?.challenge;
+  }
+  return modeText?.stages?.[`stage${game.stageId}`];
+}
+  
 function missionRating(records) {
   const mission = currentMission();
   const targets = mission.targets;
@@ -1993,25 +3247,180 @@ function ratingStars(rating){
 }
 
 function ratingMessage(rating){
+  const msg = textGroup("game").ratingMessages;
   if(rating >= 9)
-    return "素晴らしい！ネイティブ級の聞き取りです。";
+    return msg.excellent;
   if(rating >= 7)
-    return "かなり聞き取れるようになっています。";
+    return msg.good;
   if(rating >= 5)
-    return "耳が少しずつ育ってきています。";
-  return "大丈夫です。聞こえ始める瞬間は必ずやってきます。";
+    return msg.growing;
+  return msg.beginner;
+}
+
+function progressLabel(progress){
+  const p = textGroup("myPage").progress;
+  return p[progress] || "-";
+}
+
+function contentInfo(key){
+  const [set, mode] = key.split("_");
+  const missionText = textItem(set);
+  return {
+    setLabel:missionText?.label || set,
+    modeLabel:missionText?.[mode]?.label || mode
+  };
+}
+
+function formatDate(iso){
+  if(!iso){
+    return "-";
+  }
+  const d = new Date(iso);
+  return d.toLocaleDateString("ja-JP");
+}
+
+function stageResultText(stage){
+  if(!stage){
+    return "-";
+  }
+  if(stage.cleared){
+    return `${stage.accuracy}%`;
+  }
+  return `${textGroup("myPage").gameOver} (${stage.accuracy}%)`;
 }
 
 function renderMyPage() {
-  const games = loadGames();
-  console.log("[MyPage]",games.length);
-// 将来実装予定
-}
+  const items =
+    Object.entries(userData.progress)
+      .sort((a, b) => {
+        const dateA =
+          a[1].lastPlayed || "";
+        const dateB =
+          b[1].lastPlayed || "";
+        return dateB.localeCompare(dateA);
+      });
 
+  const cards = items.map(
+    ([key, progress], index) => {
+      const info =
+        contentInfo(key);
+
+const actionButtons = index === 0 ? `
+      <div class="row">
+        <button
+          class="play-again-btn">
+          ${textGroup("myPage").playAgain}
+        </button>
+        <button
+          class="select-sound-btn">
+          ${textGroup("myPage").selectSound}
+        </button>
+      </div>
+  ` : "";
+
+const bestHtml =
+  progress.best.map(
+    (best, index) => {
+      return `
+        <div class="best-title">
+          ${textGroup("myPage").best}
+          ${index + 1}
+        </div>
+        <div class="best-score">
+          ${textGroup("myPage").overallAccuracy}：
+          ${best.overallAccuracy}%
+        </div>
+        <div class="best-row">
+          ${textGroup("myPage").stage1} :
+          ${stageResultText(best.stage1)}
+        </div>
+        <div class="best-row">
+          ${textGroup("myPage").stage2} :
+          ${stageResultText(best.stage2)}
+        </div>
+        <div class="best-row">
+          ${textGroup("myPage").stage3} :
+          ${stageResultText(best.stage3)}
+        </div>
+        <div class="best-row">
+          ${textGroup("myPage").finalTest} :
+          ${stageResultText(best.finalTest)}
+        </div>
+        <div class="best-row">
+          ${best.playCount}${textGroup("myPage").achieved}（${best.achievedAt}）
+        </div>
+        <hr class="best-divider">
+      `;
+    }
+  ).join("");
+
+      return `
+        <div class="progress-card">
+          <h2>
+            ${info.setLabel}
+          </h2>
+          <p>
+            ${info.modeLabel}
+          </p>
+          <hr>
+          <p>
+            ${textGroup("myPage").highestClear}：
+            ${progressLabel(
+              progress.progress
+            )}
+          </p>
+          <p>
+            ${textGroup("myPage").playCount}：
+            ${progress.playCount}
+          </p>
+          <p>
+            ${textGroup("myPage").lastPlayed}：
+            ${formatDate(
+              progress.lastPlayed
+            )}
+          </p>
+          <hr>
+          ${bestHtml}
+          ${actionButtons}
+        </div>
+      `;
+    }
+  ).join("");
+
+  el("myPageContent").innerHTML = `
+    <div class="user-card">
+      <h2>
+        ${userData.profile.userName}
+      </h2>
+      <p>
+        ${textGroup("myPage").learningRecord}
+      </p>
+    </div>
+  `;
+  el("myPageContent").innerHTML += cards;
+
+  const playAgainBtn = document.querySelector(".play-again-btn");
+  if(playAgainBtn){
+    playAgainBtn.onclick =
+      replayCurrentMode;
+  }
+  const selectSoundBtn = document.querySelector(".select-sound-btn");
+  if(selectSoundBtn){
+    selectSoundBtn.onclick = () => {
+      show("setSelect");
+    };
+  }
+}
 
 /**
  * マウス、キーボード、タップなど入力（ボタンのクリック、モグラをタップ）の処理.
  */
+  el("langJa").onclick = () => {
+    setLanguage("ja");
+  };
+  el("langEn").onclick = () => {
+    setLanguage("en");
+  };
   el("modeWord").onclick = () => {
     currentMode = "word";
     startGame();
@@ -2020,23 +3429,23 @@ function renderMyPage() {
     currentMode = "sentence";
     startGame();
   };
-  el("again").onclick = () => {show("modeSelect");};
+  el("openMyPage").onclick = openMyPage;
   el("backToSet").onclick = () => {show("setSelect");};
-  el("changeSet").onclick = () => {show("setSelect");};
-  el("dlAll").onclick = () => {
-    const rows = loadGames().flatMap((g) => g.records || []);
-    downloadCsv("all-game-logs.csv", rows);
-  };
-  el("showLogs").onclick = () => {
-    renderHistory();
-    show("history");
-  };
-  el("historyBack").onclick = () => show("setSelect");
-  el("clearLogs").onclick = () => {
-    const ok = confirm("保存済みログをすべて削除しますか？");
-    if (!ok) return;
-    clearLogs();
-  };
+
+document.addEventListener(
+  "click",
+  e => {
+    const button = e.target.closest("[data-mission]");
+    if(!button){
+      return;
+    }
+    currentSet = button.dataset.mission;
+    updateModeSelectScreen();
+    show("modeSelect");
+  }
+);
+
+/*
   el("setLR").onclick = () => {
     currentSet = "LR";
     updateModeSelectScreen();
@@ -2047,6 +3456,12 @@ function renderMyPage() {
     updateModeSelectScreen();
     show("modeSelect");
     };
+  el("setSoSaw").onclick = () => {
+    currentSet = "SoSaw";
+    updateModeSelectScreen();
+    show("modeSelect");
+    };
+*/
 
   holes.forEach((h) => {
     h.addEventListener("click", () => hit(Number(h.dataset.i)));
@@ -2059,18 +3474,12 @@ function renderMyPage() {
       hit(i);
     }
   });
-  updateLogCount();
 
-
-// 生徒版ではユーザー名や管理用UIを非表示
-  if (STUDENT_MODE) {
-    el("username-label").style.display = "none";
-    el("name").parentElement.style.display = "none";
-    el("dlAll").style.display = "none";
-    el("clearLogs").style.display = "none";
-    el("showLogs").style.display = "none";
-    el("logCount").style.display = "none";
-  }
+  let userData = loadUserData();
+  console.log("[UserData]", userData);
+  updateSetSelectScreen();
+  updateGameTexts();
+  updateMyPageTexts();
 
 })();
 </script>
