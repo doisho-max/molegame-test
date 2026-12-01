@@ -190,6 +190,31 @@ ul{
   margin-bottom:24px;
 }
 
+.app-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+@media (max-width:768px){
+  .app-title-row{
+    flex-direction:column;
+    gap:6px;
+  }
+  .app-title-icon{
+    width:48px;
+    height:48px;
+  }
+}
+
+.app-title-main{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
 .app-title-main{
   font-size:36px;
   font-weight:700;
@@ -197,10 +222,30 @@ ul{
   line-height:1.2;
 }
 
+.app-title-icon{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
 .app-title-sub{
   margin-top:8px;
   font-size:18px;
   color:#4f6b47;
+}
+
+#setSelectGuide{
+  max-width:700px;
+  margin:16px auto 20px;
+  padding:18px 24px;
+  border-radius:14px;
+  background:#eef5e8;
+  border:1px solid #b7c7ac;
+  color:#556050;
+  font-size:14px;
+  line-height:1.8;
+  text-align:left;
 }
 
 .app-footer{
@@ -555,9 +600,19 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div id="setSelectTitle" class="app-title-main">
-        音モグラたたきゲーム
+
+      <div class="app-title-row">
+        <img
+          src="image/favicon.png"
+          class="app-title-icon"
+          alt="Mole">
+        <div
+          id="setSelectTitle"
+          class="app-title-main">
+          音モグラたたきゲーム
+        </div>
       </div>
+
       <div id="setSelectSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
@@ -571,6 +626,8 @@ ul{
     </div>
     <hr>
     <h1 id="setSelectHeader">聞き分ける音を選ぶ</h1>
+
+    <p id="setSelectGuide"></p>
     <p id="setSelectRecommendation">まずはLとRの聞き分けから始めるのがおすすめ！</p>
 
     <div id="missionList"></div>
@@ -588,9 +645,19 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div id="modeSelectTitle" class="app-title-main">
-        音モグラたたきゲーム
+
+      <div class="app-title-row">
+        <img
+          src="image/favicon.png"
+          class="app-title-icon"
+          alt="Mole">
+        <div
+          id="modeSelectTitle"
+          class="app-title-main">
+          音モグラたたきゲーム
+        </div>
       </div>
+
       <div id="modeSelectSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
@@ -713,9 +780,19 @@ ul{
   </div>
   <div class="menu-panel">
     <div class="app-header">
-      <div id="myPageTitle" class="app-title-main">
-        音モグラたたきゲーム
+
+      <div class="app-title-row">
+        <img
+          src="image/favicon.png"
+          class="app-title-icon"
+          alt="Mole">
+        <div
+          id="myPageTitle"
+          class="app-title-main">
+          音モグラたたきゲーム
+        </div>
       </div>
+
       <div id="myPageSubTitle" class="app-title-sub">
         音を聞き分けモグラをたたく！
       </div>
@@ -770,6 +847,7 @@ const TEXT = {
       appTitle : "音モグラたたきゲーム",
       appSubTitle : "音を聞き分けモグラをたたく！",
       header : "聞き分ける音を選ぶ",
+      guide : "■ 遊び方<br>• モグラたたきゲーム形式で、英語や日本語の聞き分けを練習します。<br>• 音声を聞き、モグラをたたくか見送るかを判断してください。",
       myPage : "マイページ",
       recommendation : "まずはLとRの聞き分けから始めるのがおすすめ！",
       select : "選択する",
@@ -1249,6 +1327,7 @@ const TEXT = {
       appTitle : "Sound Mole Game",
       appSubTitle : "Listen closely, whack the mole!",
       header : "Choose a Sound Set",
+      guide : "■ How to Play<br>• Practice English and Japanese listening with a mole-whacking game.<br>• Listen carefully and decide whether to tap the mole or ignore it.",
       myPage : "My Page",
       recommendation : "We recommend starting with L and R first!",
       select : "Select",
@@ -2039,6 +2118,7 @@ function updateSetSelectScreen(){
   el("setSelectTitle").textContent = t.appTitle;
   el("setSelectSubTitle").textContent = t.appSubTitle;
   el("setSelectHeader").textContent = t.header;
+  el("setSelectGuide").innerHTML = t.guide;
   el("openMyPage").textContent = t.myPage;
   el("setSelectRecommendation").textContent = t.recommendation;
 
