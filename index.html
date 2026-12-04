@@ -591,7 +591,7 @@ ul{
 <body>
 
 <!-- =========================
-   メインページ（音を選択）
+   メインページ（音を選択）「聞き分ける音を選ぶ」
    ========================= -->
 <div id="setSelect" class="screen show menu-screen">
   <div class="app-footer">
@@ -624,10 +624,11 @@ ul{
       </div>
 
     </div>
-    <hr>
-    <h1 id="setSelectHeader">聞き分ける音を選ぶ</h1>
 
     <p id="setSelectGuide"></p>
+    <hr>
+
+    <h1 id="setSelectHeader">聞き分ける音を選ぶ</h1>
     <p id="setSelectRecommendation">まずはLとRの聞き分けから始めるのがおすすめ！</p>
 
     <div id="missionList"></div>
@@ -847,7 +848,7 @@ const TEXT = {
       appTitle : "音モグラたたきゲーム",
       appSubTitle : "音を聞き分けモグラをたたく！",
       header : "聞き分ける音を選ぶ",
-      guide : "■ 遊び方<br>• モグラたたきゲーム形式で、英語や日本語の聞き分けを練習します。<br>• 音声を聞き、モグラをたたくか見送るかを判断してください。",
+      guide : "■ 遊び方<br>• モグラたたきゲーム形式で、英語や日本語の、まぎらわしい音の聞き分けを練習します。<br>• 音声を聞き、モグラをたたくか見送るかを判断してください。",
       myPage : "マイページ",
       recommendation : "まずはLとRの聞き分けから始めるのがおすすめ！",
       select : "選択する",
@@ -1175,7 +1176,7 @@ const TEXT = {
       cardTitle : 's<span class="focus">o</span> と s<span class="focus">aw</span>',
       example : 's<span class="focus">o</span> / s<span class="focus">aw</span>, b<span class="focus">oa</span>t / b<span class="focus">ough</span>t, etc.',
       description : "日本語ではあまり意識しない o と aw の違いを聞き分けます。（大まかには「オウ」と「オー」に近い違いです。）最初は簡単でも、後半はかなりの難関です。",
-      difficulty : "★★★★☆",
+      difficulty : "★★★☆☆",
       comingSoon : false,
       title : "o と aw の音の違いを聞き分けよう！",
       word : {
@@ -1299,18 +1300,200 @@ const TEXT = {
       example : "berry / very",
       description : "日本人には難関の聞き分けの一つ。",
       difficulty : "★★★☆☆",
-      comingSoon : true
+      comingSoon : true,
+      title : "o と aw の音の違いを聞き分けよう！"
     },
 
     Ojisan : {
-      label : "おじさんとおじいさん",
-      cardTitle : "おじさんとおじいさん",
-      example : "おじさん（ojisan） / おじいさん（ojiisan）",
-      description : "日本語学習者向け。現在準備中。",
-      difficulty : "★★★★☆",
-      comingSoon : true
-    }
+      label : "おじさん と おじいさん",
+      cardTitle : 'お<span class="focus">じ</span>さん と お<span class="focus">じい</span>さん',
+      example : "おじさん（ojisan） / おじいさん（ojiisan）, おばさん（obasan） / おばあさん（obaasan）, etc.",
+      description : "日本語学習者向け。日本語の短い母音と長い母音を聞き分けます。",
+      difficulty : "★★★☆☆",
+      comingSoon : false,
+      title : "日本語の短い母音と長い母音を聞き分けよう！",
 
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中で短い母音と長い母音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : [
+            "「おじさん」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+          ignoreTitle : "見送る",
+          ignore : [
+            "「おじいさん」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「おじさん」をタップし、「おじいさん」を見送ります。",
+
+            description :
+              "短い母音と長い母音の違いを学ぶ。",
+
+            display : {
+              stimA : "おじさん",
+              stimB : "おじいさん",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "おじさん",
+              stimB : "おじいさん",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "おじさん",
+              stimB : "おじいさん",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "話者がすべて変わります。",
+
+          description :
+            "学習していない話者で聞き分けられるか確認する。",
+
+          display : {
+            stimA : "おじさん",
+            stimB : "おじいさん",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "文章モード",
+
+        title : "文章の聞き分け",
+
+        summary :
+          "文章の中で短い母音と長い母音を聞き分ける",
+
+        instructions : {
+          tapTitle : "タップする",
+
+          tap : [
+            "「あのおばさんは先生です」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+
+          ignoreTitle : "見送る",
+
+          ignore : [
+            "「あのおばあさんは先生です」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+
+          hint :
+            "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「あのおばさんは先生です」をタップし、「あのおばあさんは先生です」を見送ります。",
+
+            description :
+              "文章の中で短い母音と長い母音を聞き分ける。",
+
+            display : {
+              stimA : "あのおばさんは先生です",
+              stimB : "あのおばあさんは先生です",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "あのおばさんは先生です",
+              stimB : "あのおばあさんは先生です",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "あのおばさんは先生です",
+              stimB : "あのおばあさんは先生です",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "「あれはビルです」をタップし、「あれはビールです」を見送ります。",
+
+          description :
+            "新しい語彙でも短い母音と長い母音を聞き分けられるか確認する。",
+
+          display : {
+            stimA : "あれはビルです",
+            stimB : "あれはビールです",
+            silent : "無音"
+          }
+        }
+      }
+    }
   },
 
   en : {
@@ -1808,14 +1991,204 @@ const TEXT = {
     },
 
     Ojisan : {
-      label : "Ojisan and Ojiisan",
-      cardTitle : "Ojisan and Ojiisan",
-      example : "ojisan / ojiisan",
-      description : "For learners of Japanese. Coming soon.",
-      difficulty : "★★★★☆",
-      comingSoon : true
-    }
+      label : "ojisan and ojiisan",
+      cardTitle : 'o<span class="focus">ji</span>san and o<span class="focus">jii</span>san',
+      example : "おじさん【ojisan】 (a middle-aged man) / おじいさん【ojiisan】 (an old man), etc.",
+      description : "Learn to distinguish short and long vowels in Japanese. Beware! One extra vowel can turn a middle-aged man into an old man.",
+      difficulty : "★★★☆☆",
+      comingSoon : false,
+      title : "Learn to distinguish short and long vowels in Japanese!",
 
+      word : {
+        label : "Word Mode",
+
+        title : "Word Listening",
+
+        summary :
+          "Distinguish short and long vowels in Japanese words.",
+
+        instructions : {
+          tapTitle : "Tap",
+
+          tap : [
+            'Moles that say "ojisan" (a middle-aged man)',
+            "Silent moles"
+          ],
+
+          ignoreTitle : "Ignore",
+
+          ignore : [
+            'Moles that say "ojiisan" (an old man)'
+          ],
+
+          hintTitle : "Hint",
+
+          hint :
+            "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              'Tap "ojisan" and ignore "ojiisan".',
+
+            description :
+              "Practice with a single speaker.",
+
+            display : {
+              stimA : "ojisan",
+              stimB : "ojiisan",
+              silent : "Silent"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "Now two speakers are included.",
+
+            description :
+              "Practice with multiple speakers.",
+
+            display : {
+              stimA : "ojisan",
+              stimB : "ojiisan",
+              silent : "Silent"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "Now all ten speakers are included.",
+
+            description :
+              "Can you distinguish the sounds regardless of who is speaking?",
+
+            display : {
+              stimA : "ojisan",
+              stimB : "ojiisan",
+              silent : "Silent"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "All speakers are new.",
+
+          description :
+            "Can you distinguish the sounds with speakers you have never heard before?",
+
+          display : {
+            stimA : "ojisan",
+            stimB : "ojiisan",
+            silent : "Silent"
+          }
+        }
+      },
+
+      sentence : {
+        label : "Sentence Mode",
+
+        title : "Sentence Listening",
+
+        summary :
+          "Distinguish short and long vowels in Japanese sentences.",
+
+        instructions : {
+          tapTitle : "Tap",
+
+          tap : [
+            'Moles that say "Ano obasan wa sensei desu." (That middle-aged woman is a teacher.)',
+            "Silent moles"
+          ],
+
+          ignoreTitle : "Ignore",
+
+          ignore : [
+            'Moles that say "Ano obaasan wa sensei desu." (That old woman is a teacher.)'
+          ],
+
+          hintTitle : "Hint",
+
+          hint :
+            "Don't let the mole's sounds distract you!"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              'Tap "Ano obasan wa sensei desu." and ignore "Ano obaasan wa sensei desu."',
+
+            description :
+              "Practice with a single speaker.",
+
+            display : {
+              stimA : "obasan",
+              stimB : "obaasan",
+              silent : "Silent"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "Now two speakers are included.",
+
+            description :
+              "Practice with multiple speakers.",
+
+            display : {
+              stimA : "obasan",
+              stimB : "obaasan",
+              silent : "Silent"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "Now all ten speakers are included.",
+
+            description :
+              "Can you distinguish the sounds regardless of who is speaking?",
+
+            display : {
+              stimA : "obasan",
+              stimB : "obaasan",
+              silent : "Silent"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            'Tap "Are wa biru desu." (That is a building.) and ignore "Are wa biiru desu." (That is a beer.)',
+
+          description :
+            "Can you distinguish short and long vowels in new words?",
+
+          display : {
+            stimA : "biru",
+            stimB : "biiru",
+            silent : "Silent"
+          }
+        }
+      }
+    }
   }
 };
 
@@ -2021,18 +2394,84 @@ const MISSIONS = {
     }
   },
 
-  BV: {},
 
-  Ojisan: {}
+  Ojisan: {
+    targets: {
+      A: "Ojisan",
+      B: "Ojiisan"
+    },
+    modes: {
+      word: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      },
+      sentence: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      }
+    }
+  },
+
+  BV: {}
 
 };
 
 const MISSION_ORDER = [
   "LR",
   "SoSaw",
+  "Ojisan",
   "FlFr",
-  "BV",
-  "Ojisan"
+  "BV"
 ];
 
   const el = (id) => document.getElementById(id);
