@@ -123,6 +123,16 @@ ul{
   background:#3f6232;
 }
 
+.mission-card.english{
+  background:#f5f9f2;
+  border-color:#9db38f;
+}
+
+.mission-card.japanese{
+  background:#f5f5f3;
+  border-color:#c7c7c2;
+}
+
 .mission-card.coming-soon{
   opacity:.85;
 }
@@ -702,7 +712,7 @@ ul{
 <div id="play" class="screen" hidden>
   <div id="gameArea">
     <!-- 背景 -->
-    <img class="bg-far" src="image/background_1.png">
+    <img id="bgFar" class="bg-far" src="image/background_1.png">
     <!-- HUD -->
     <div class="hud">
       <div><span id="lifeLabel">ライフ</span><br><span id="life">10</span></div>
@@ -731,7 +741,7 @@ ul{
     <img class="rim slot3" src="image/hole.png">
 
     <!-- 前景 -->
-    <img class="bg-near" src="image/foreground_1.png">
+    <img id="bgNear" class="bg-near" src="image/foreground_1.png">
 
     <!-- Overlay -->
     <div id="overlay" class="hidden">
@@ -846,6 +856,7 @@ const TEXT = {
 
     setSelect : {
       appTitle : "音モグラたたきゲーム",
+      pageTitle : "音モグラたたきゲーム",
       appSubTitle : "音を聞き分けモグラをたたく！",
       header : "聞き分ける音を選ぶ",
       guide : "■ 遊び方<br>• モグラたたきゲーム形式で、英語や日本語の、まぎらわしい音の聞き分けを練習します。<br>• 音声を聞き、モグラをたたくか見送るかを判断してください。",
@@ -1508,6 +1519,7 @@ const TEXT = {
 
     setSelect : {
       appTitle : "Sound Mole Game",
+      pageTitle : "Sound Mole Game",
       appSubTitle : "Listen closely, whack the mole!",
       header : "Choose a Sound Set",
       guide : "■ How to Play<br>• Practice English and Japanese listening with a mole-whacking game.<br>• Listen carefully and decide whether to tap the mole or ignore it.",
@@ -2194,6 +2206,7 @@ const TEXT = {
 
 const MISSIONS = {
   LR: {
+    language : "english",
     targets: {
       A: "L",
       B: "R"
@@ -2261,6 +2274,7 @@ const MISSIONS = {
   },
 
   FlFr: {
+    language : "english",
     targets: {
       A: "Fl",
       B: "Fr"
@@ -2328,6 +2342,7 @@ const MISSIONS = {
   },
 
   SoSaw: {
+    language : "english",
     targets: {
       A: "So",
       B: "Saw"
@@ -2394,8 +2409,8 @@ const MISSIONS = {
     }
   },
 
-
   Ojisan: {
+    language : "japanese",
     targets: {
       A: "Ojisan",
       B: "Ojiisan"
@@ -2512,11 +2527,16 @@ function renderMissionCards(){
       return;
     }
     const isComingSoon = text.comingSoon === true;
+    const mission = MISSIONS[id];
     const card = document.createElement("div");
 
     card.className = isComingSoon
         ? "mission-card coming-soon"
         : "mission-card";
+
+    if(mission.language){
+      card.classList.add(mission.language);
+    }
 
     const buttonHtml =
       isComingSoon
@@ -2554,6 +2574,8 @@ function renderMissionCards(){
 
 function updateSetSelectScreen(){
   const t = textGroup("setSelect");
+
+  document.title = t.pageTitle;
   el("setSelectTitle").textContent = t.appTitle;
   el("setSelectSubTitle").textContent = t.appSubTitle;
   el("setSelectHeader").textContent = t.header;
@@ -2598,6 +2620,15 @@ function updateMyPageTexts(){
   el("myPageHeader").textContent = t.header;
 }
 
+function updateGameBackground(isChallenge){
+  el("bgFar").src = isChallenge
+    ? "image/background_2.png"
+    : "image/background_1.png";
+
+  el("bgNear").src = isChallenge
+    ? "image/foreground_2.png"
+    : "image/foreground_1.png";
+}
 
 function currentMission() {
   return MISSIONS[currentSet];
@@ -2623,6 +2654,7 @@ function currentStage() {
 }
 
 function showStageStart() {
+  updateGameBackground(false);
   const stageText = currentStageText();
   const modeText = currentModeText();
   const instructions = modeText.instructions;
@@ -2795,6 +2827,7 @@ function showMissionComplete() {
 }
 
 function showChallengeStart() {
+  updateGameBackground(true);
   const stageText = currentStageText();
   el("overlayTitle").textContent = stageText.title;
   el("overlayBody").innerHTML = `
