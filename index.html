@@ -826,8 +826,13 @@ ul{
   const SOUNDSET_FOLDER = "soundsets";		// 音声フォルダの名前。なかのファイルをアップデートしたときにcacheされたものが使われないように、名前を"soundsets_v1_00"などに変更する.
   const START_DELAY_MS = 700;			// ゲーム画面に遷移後、ゲームが始まるまでの時間.
   const END_DELAY_MS = 500;			// ゲームが終了後、マイページ画面に遷移するまでの時間.
-  const POST_AUDIO_LINGER_RATIO = 3.0;	// 音声再生後にモグラが画面に残る時間.
-  const MAX_LINGER_MS = 3000;			// 音声再生後にモグラが画面にこのる時間の上限.
+
+  // for debug.
+  window.debugPlayCount = 0;
+  window.debugFinishCount = 0;
+
+  const POST_AUDIO_LINGER_RATIO = 1.5;	// 音声再生後にモグラが画面に残る時間.
+  const MAX_LINGER_MS = 1800;			// 音声再生後にモグラが画面にこのる時間の上限.
   const MIN_STIMULUS_RATE = 0.8;		// 音声を減速させる係数の最小値.
   const MAX_STIMULUS_RATE = 1.8;		// 音声を加速させる係数の最大値.
   const MIN_SFX_RATE = 0.5;			// 正解・不正解の効果音を減速させる係数の最小値.
@@ -1500,6 +1505,389 @@ const TEXT = {
           display : {
             stimA : "あれはビルです",
             stimB : "あれはビールです",
+            silent : "無音"
+          }
+        }
+      }
+    },
+
+    Hashi : {
+      label : "橋（はし） と 箸（はし）",
+      cardTitle : '橋と箸（は<span class="focus">し</span> と <span class="focus">は</span>し）',
+      example : "橋（はし haSHI） / 箸（はし HAshi）, etc.",
+      description : "日本語学習者向け。日本語のピッチアクセントを聞き分けます。",
+      difficulty : "★★★★☆",
+      comingSoon : false,
+      title : "日本語のピッチアクセントを聞き分けよう！",
+
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中でピッチアクセントを聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : [
+            "「橋（はし haSHI）」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+          ignoreTitle : "見送る",
+          ignore : [
+            "「箸（はし HAshi）」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「橋（はし haSHI）」をタップし、「箸（はし HAshi）」を見送ります。",
+
+            description :
+              "ピッチアクセントの違いを学ぶ。",
+
+            display : {
+              stimA : "橋（haSHI）",
+              stimB : "箸（HAshi）",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "橋（haSHI）",
+              stimB : "箸（HAshi）",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "橋（haSHI）",
+              stimB : "箸（HAshi）",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "飴（あめ aME）をタップし、雨（あめ Ame）を見送ります。",
+
+          description :
+            "新しい単語、話者で聞き分けられるか確認する。",
+
+          display : {
+            stimA : "飴（aME）",
+            stimB : "雨（Ame）",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "文章モード",
+
+        title : "文章の聞き分け",
+
+        summary :
+          "文章の中でピッチアクセントを聞き分ける",
+
+        instructions : {
+          tapTitle : "タップする",
+
+          tap : [
+            "「だったら変える」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+
+          ignoreTitle : "見送る",
+
+          ignore : [
+            "「だったら帰る」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+
+          hint :
+            "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「だったら変える」をタップし、「だったら帰る」を見送ります。",
+
+            description :
+              "文章の中でピッチアクセントを聞き分ける",
+
+            display : {
+              stimA : "だったら変える",
+              stimB : "だったら帰る",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "だったら変える",
+              stimB : "だったら帰る",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "だったら変える",
+              stimB : "だったら帰る",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "「買ったよ」をタップし、「勝ったよ」を見送ります。",
+
+          description :
+            "新しい語彙、話者でもピッチアクセントを聞き分けられるか確認する。",
+
+          display : {
+            stimA : "買ったよ",
+            stimB : "勝ったよ",
+            silent : "無音"
+          }
+        }
+      }
+    },
+
+
+    Tsuki : {
+      label : "月 と 好き",
+      cardTitle : '月と好き（<span class="focus">つ</span>き と <span class="focus">す</span>き）',
+      example : "月（つき tsuki） / 好き（すき suki）, etc.",
+      description : "日本語学習者向け。日本語の破裂音と摩擦音を聞き分けます。",
+      difficulty : "★★★★★",
+      comingSoon : false,
+      title : "日本語の破裂音と摩擦音を聞き分けよう！",
+
+      word : {
+        label : "単語モード",
+        title : "単語の聞き分け",
+        summary : "単語の中で破裂音と摩擦音を聞き分ける",
+        instructions : {
+          tapTitle : "タップする",
+          tap : [
+            "「月（つき）」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+          ignoreTitle : "見送る",
+          ignore : [
+            "「好き（すき）」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+          hint : "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「月（つき）」をタップし、「好き（すき）」を見送ります。",
+
+            description :
+              "破裂音と摩擦音の違いを学ぶ。",
+
+            display : {
+              stimA : "月（つき）",
+              stimB : "好き（すき）",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "月（つき）",
+              stimB : "好き（すき）",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "月（つき）",
+              stimB : "好き（すき）",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "「釣る（つる）」をタップし、「する」を見送ります。",
+
+          description :
+            "学習していない単語、話者で聞き分けられるか確認する。",
+
+          display : {
+            stimA : "釣る（つる）",
+            stimB : "する",
+            silent : "無音"
+          }
+        }
+      },
+
+      sentence : {
+        label : "文章モード",
+
+        title : "文章の聞き分け",
+
+        summary :
+          "文章の中で破裂音と摩擦音を聞き分ける",
+
+        instructions : {
+          tapTitle : "タップする",
+
+          tap : [
+            "「もうすぐ着きます」と言うモグラ",
+            "何も言わないモグラ"
+          ],
+
+          ignoreTitle : "見送る",
+
+          ignore : [
+            "「もうすぐすきます」と言うモグラ"
+          ],
+
+          hintTitle : "ヒント",
+
+          hint :
+            "モグラの鳴き声に気を取られないように！"
+        },
+
+        stages : {
+          stage1 : {
+            title : "Stage 1",
+
+            message :
+              "「もうすぐ着きます」をタップし、「もうすぐすきます」を見送ります。",
+
+            description :
+              "文章の中で破裂音と摩擦音を聞き分ける。",
+
+            display : {
+              stimA : "もうすぐ着きます",
+              stimB : "もうすぐすきます",
+              silent : "無音"
+            }
+          },
+
+          stage2 : {
+            title : "Stage 2",
+
+            message :
+              "話者が2人になります。",
+
+            description :
+              "複数の話者で練習する。",
+
+            display : {
+              stimA : "もうすぐ着きます",
+              stimB : "もうすぐすきます",
+              silent : "無音"
+            }
+          },
+
+          stage3 : {
+            title : "Stage 3",
+
+            message :
+              "話者が10人になります。",
+
+            description :
+              "話者の違いに左右されず聞き分けられるか確認する。",
+
+            display : {
+              stimA : "もうすぐ着きます",
+              stimB : "もうすぐすきます",
+              silent : "無音"
+            }
+          }
+        },
+
+        challenge : {
+          title : "FINAL TEST",
+
+          message :
+            "「それは机」をタップし、「それは救え」を見送ります。",
+
+          description :
+            "新しい語彙、話者でも破裂音と摩擦音を聞き分けられるか確認する。",
+
+          display : {
+            stimA : "それは机",
+            stimB : "それは救え",
             silent : "無音"
           }
         }
@@ -2477,6 +2865,143 @@ const MISSIONS = {
     }
   },
 
+
+  Hashi: {
+    language : "japanese",
+    targets: {
+      A: "haSHI",
+      B: "HAshi"
+    },
+    modes: {
+      word: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      },
+      sentence: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      }
+    }
+  },
+
+  Tsuki: {
+    language : "japanese",
+    targets: {
+      A: "Tsuki",
+      B: "Suki"
+    },
+    modes: {
+      word: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      },
+      sentence: {
+        pattern: "basic",
+        stages: [
+          {
+            id: "stage1",
+            speakers: 1,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage2",
+            speakers: 2,
+            moleCount: 30,
+            life: 10
+          },
+          {
+            id: "stage3",
+            speakers: 10,
+            moleCount: 30,
+            life: 10
+          }
+        ],
+        challenge: {
+          id: "challenge",
+          speakers: 10,
+          moleCount: 30,
+          life: 10
+        }
+      }
+    }
+  },
+
   BV: {}
 
 };
@@ -2485,7 +3010,9 @@ const MISSION_ORDER = [
   "LR",
   "SoSaw",
   "Ojisan",
+  "Hashi",
   "FlFr",
+  "Tsuki",
   "BV"
 ];
 
@@ -2953,6 +3480,7 @@ function bindOverlayStart() {
     const p = i / Math.max(1, currentStage().moleCount - 1);
     const trend = 1 + p * 0.7;
     const wave = 1 + 0.38 * Math.sin(p * Math.PI * 4);
+    //const wave = 1 + 0.38 * Math.max(0, Math.sin(p * Math.PI * 4));
     return trend * wave;
   }
 
@@ -2966,46 +3494,117 @@ function bindOverlayStart() {
     return ctx;
   }
 
-  function playFile(src, rate, volume = 1.0, minRate = 0.5, maxRate = 3.0) {
-    return new Promise((resolve) => {
-      if (!src || missingFiles.has(src)) {
-        resolve({ ms: 0, usedFile: false });
+function playFile(
+  src,
+  rate,
+  volume = 1.0,
+  minRate = 0.5,
+  maxRate = 3.0
+) {
+
+
+// for debug.
+window.debugPlayCount++;
+
+console.log(
+  "[PLAY #" + window.debugPlayCount + "]",
+  src
+);
+
+
+  return new Promise((resolve) => {
+    if (!src || missingFiles.has(src)) {
+      resolve({
+        ms: 0,
+        usedFile: false
+      });
+      return;
+    }
+    let done = false;
+    const finish = (ms, usedFile) => {
+
+
+// for debug.
+window.debugFinishCount++;
+
+console.log(
+  "[FINISH #" +
+  window.debugFinishCount +
+  "]",
+  src
+);
+
+
+      if (done)
         return;
+      done = true;
+      if (!usedFile) {
+        missingFiles.add(src);
       }
-      let done = false;
-      const finish = (ms, usedFile) => {
-        if (done) return;
-        done = true;
-        if (!usedFile) missingFiles.add(src);
-        resolve({ ms, usedFile });
-      };
-      const cached = audioCache[src];
-      if (!cached) {
-        resolve({ ms: 0, usedFile: false });
-        return;
-      }
-      const a = cached.cloneNode();
-      a.volume = volume;
-      a.preservesPitch = true;
-      a.mozPreservesPitch = true;
-      a.webkitPreservesPitch = true;
-      const actualRate = Math.max(minRate, Math.min(maxRate, rate));
-      a.playbackRate = actualRate;
-      const t = setTimeout(() => finish(0, false), 1000);
-      a.addEventListener("error", () => { clearTimeout(t); finish(0, false); });
-      a.addEventListener("loadedmetadata", () => {
-        if (!isFinite(a.duration) || a.duration <= 0) {
-          clearTimeout(t);
+      resolve({
+        ms,
+        usedFile
+      });
+    };
+    const cached = audioCache[src];
+    if (!cached) {
+      resolve({
+        ms: 0,
+        usedFile: false
+      });
+      return;
+    }
+    const a = cached.cloneNode();
+    a.volume = volume;
+    a.preservesPitch = true;
+    a.mozPreservesPitch = true;
+    a.webkitPreservesPitch = true;
+    const actualRate = Math.max(minRate, Math.min(maxRate, rate));
+    a.playbackRate = actualRate;
+    const timeoutId = setTimeout(() => finish(0, false), 1000);
+    a.addEventListener("error", () => {
+        clearTimeout(timeoutId);
+        finish(0, false);
+      },
+      { once:true }
+    );
+    a.addEventListener("loadedmetadata", () => {
+        if (
+          !isFinite(a.duration)
+          || a.duration <= 0
+        ) {
+          clearTimeout(timeoutId);
           finish(0, false);
           return;
         }
+        const startedAt = performance.now();
         a.play().then(() => {
-          clearTimeout(t);
-          finish((a.duration / a.playbackRate) * 1000, true);
-        }).catch(() => { clearTimeout(t); finish(0, false); });
-      });
-    });
-  }
+          clearTimeout(timeoutId);
+          a.addEventListener("ended", () => {
+
+
+// for debug.
+console.log(
+  "[ENDED #" +
+  window.debugPlayCount +
+  "]",
+  src
+);
+
+
+              finish(performance.now() - startedAt, true);
+            },
+            { once:true }
+          );
+        }).catch(() => {
+          clearTimeout(timeoutId);
+          finish(0, false );
+        });
+      },
+      { once:true }
+    );
+  });
+}
 
   async function playStimulus(kind, speaker, rate) {
     const dur = BASE_AUDIO_MS / rate;
@@ -3092,8 +3691,49 @@ function accuracyFrom(records){
 
   function finishIfNeeded() {
     if (!game || game.ended) return;
+
+
+
+// for debug.
+console.log(
+  "[FINISH CHECK]",
+  {
+    spawned : game.spawned,
+    target : currentStage().moleCount,
+    spawning : game.spawning,
+    moles :
+      game.moles.filter(
+        m => !m.done
+      ).length
+  }
+);
+
+
     const over = game.life <= 0;
-    const clear = game.spawned >= currentStage().moleCount && game.moles.filter((m) => !m.done).length === 0 && !game.spawning;
+    const clear = 
+      game.spawned >= currentStage().moleCount
+      &&
+      game.moles.filter((m) => !m.done).length === 0;
+
+/*
+    const clear = 
+      game.spawned >= currentStage().moleCount
+      && 
+      game.moles.filter((m) => !m.done).length === 0
+      &&
+      !game.spawning;
+*/
+
+// for debug.
+console.log(
+  "[FINISH RESULT]",
+  {
+    over,
+    clear
+  }
+);
+
+
     if (!over && !clear) return;
     game.ended = true;
     clearTimeout(game.nextTimer);
